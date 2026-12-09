@@ -425,7 +425,7 @@ async function freeImage(prompt,onWait,sd){const url=`https://image.pollinations
     try{const r=await fetch(url,{signal:c.signal});const b=await r.blob();lastFree=Date.now();
       if(r.ok&&b.type.startsWith('image/'))return b;
       if(r.status===402||r.status===429){let sec=45;try{const m=(await b.text()).match(/after\s+(\d+)\s*s/i);if(m)sec=+m[1]}catch(e){}lastFree=Date.now()-FREE_GAP+(sec+2)*1000;continue}
-      throw new Error('HTTP '+r.status)}finally{clearTimeout(to)}}
+    }catch(e){lastFree=Date.now()}finally{clearTimeout(to)}}
   throw new Error('limit')}
 async function puterImage(prompt){if(!puterReady())throw new Error('puter off');const im=await withTimeout(window.puter.ai.txt2img(prompt,{quality:'low',aspect_ratio:'4:3'}),150000);const src=im?.src||String(im||'');if(!src)throw new Error('noimg');
   try{const r=await fetch(src);const b=await r.blob();if(b.type.startsWith('image/'))return b}catch(e){}
@@ -455,7 +455,9 @@ $('draw').onclick=async()=>{if(!script)return;const run=++drawRun;$('draw').disa
   script.panels.forEach(()=>{const f=document.createElement('div');f.className='f';const pic=document.createElement('div');pic.className='pic';const b=document.createElement('div');b.className='bal';pic.appendChild(b);const c=document.createElement('div');c.className='cap';f.append(pic,c);g.appendChild(f)});
   script.panels.forEach((_,i)=>syncText(i));fillHead();$('m3').textContent='';
   $('p3').classList.remove('hidden');$('p3').scrollIntoView({behavior:'smooth'});
-  for(let i=0;i<n;i++){if(run!==drawRun)break;await drawOne(i,run)}ready();$('draw').disabled=false};
+  for(let i=0;i<n;i++){if(run!==drawRun)break;await drawOne(i,run)}
+  for(let i=0;i<n;i++){if(run!==drawRun)break;if(!imgs[i])await drawOne(i,run,Math.floor(Math.random()*1e6))}
+  ready();$('draw').disabled=false};
 
 /* exportar */
 const CAJU=[['M17 27C13 41 18 58 32 60C46 58 51 41 47 27C40 22 24 22 17 27Z','#d9461f'],['M21 25C17 13 29 3 38 7C45 10 43 18 36 18C31 18 31 22 34 25Z','#7d8f4e']];
