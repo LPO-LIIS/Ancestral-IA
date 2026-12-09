@@ -1,5 +1,5 @@
 // Guarda a página para abrir sem internet. As chamadas de IA sempre vão para a rede.
-const CACHE = 'caju-v2';
+const CACHE = 'caju-v3';
 const SHELL = ['./', './index.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
