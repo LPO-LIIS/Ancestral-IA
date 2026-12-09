@@ -78,17 +78,18 @@ details.cfg summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;
 .stitle span{display:flex;align-items:center;gap:10px;font-family:"Archivo Black",sans-serif;font-size:clamp(18px,2.6vw,26px)}.stitle svg{width:40px;height:40px}
 .stitle small{font-size:13px;font-weight:600;color:#566057;text-align:right}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(var(--c,2),minmax(0,1fr))}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
-.f{border:3px solid #16201a;position:relative;aspect-ratio:4/3;background:#eef1ec;overflow:hidden}
-.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cap,.bal{position:absolute;font-family:"Comic Neue",sans-serif;font-weight:700;font-size:clamp(12px,1.5vw,15px);line-height:1.2;color:#16201a;background:#fff;border:2px solid #16201a;z-index:2}
-.cap{top:0;left:0;max-width:78%;padding:5px 8px;background:#fdf1d8}
-.bal{bottom:10px;right:10px;max-width:70%;padding:6px 10px;border-radius:16px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.f{border:3px solid #16201a;background:#fdf1d8;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:4/3;background:#eef1ec;overflow:hidden;border-bottom:3px solid #16201a}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{font-family:"Comic Neue",sans-serif;font-weight:700;font-size:15px;line-height:1.3;color:#16201a;padding:8px 10px}
+.bal{position:absolute;bottom:10px;right:10px;max-width:72%;padding:6px 10px;border-radius:16px;font-family:"Comic Neue",sans-serif;font-weight:700;font-size:14px;line-height:1.2;color:#16201a;background:#fff;border:2px solid #16201a;z-index:2}
 .bal:empty,.cap:empty{display:none}
 .wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:14px;color:#566057;text-align:center;padding:10px}
 .wait.run::after{content:"";position:absolute;bottom:0;left:0;height:4px;width:30%;background:#d9461f;animation:ld 1.2s ease-in-out infinite alternate}
 @keyframes ld{to{left:70%}}
-.redo{position:absolute;bottom:6px;left:6px;min-height:36px;padding:0 10px;font-size:13px;background:#fff;color:#16201a;border-color:#16201a;z-index:3}
+.redo{position:absolute;top:6px;right:6px;min-height:34px;padding:0 10px;font-size:13px;background:#fff;color:#16201a;border-color:#16201a;z-index:3;opacity:.92}
 .credit{font-size:12px;color:#566057;margin-top:8px}
 
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
@@ -413,9 +414,9 @@ $('back').onclick=()=>$('p1b').scrollIntoView({behavior:'smooth'});
 $('chars').oninput=()=>{if(script)script.characters=$('chars').value};
 
 /* desenho */
-const STY={flat:'illustrated story panel, bold flat colours, thick black outlines, simple clean shapes, warm Amazon palette of river teal, forest green, cashew red and sunset yellow',wood:'illustrated story panel, black and white woodcut print, thick black shapes, white carved lines, high contrast',soft:'illustrated story panel, soft watercolour illustration, light ink outlines, gentle river and forest colours'};
+const STY={flat:'Flat colour comic book illustration, bold black ink outlines, cel shading, simple shapes, warm palette of river teal, forest green, cashew red and sunset yellow, not a photo',wood:'Black and white woodcut print illustration, thick carved black shapes, white lines, high contrast, not a photo',soft:'Soft watercolour storybook illustration, light ink outlines, gentle river and forest colours, not a photo'};
 function imgPrompt(p){const ch=script.characters?' Characters and place: '+script.characters.slice(0,420)+'.':'';const pe=$('people').value.trim();
-  return `${p.scene}.${ch}${pe?' People of the '+pe+' community.':''} ${STY[$('sty').value]}. Brazilian Amazon. People shown respectfully, as real people, only with the cultural elements described. No text, no letters, no speech bubbles.`.slice(0,1100)}
+  return `${STY[$('sty').value]}. ${p.scene}.${ch}${pe?' People of the '+pe+' community.':''} Brazilian Amazon. People shown respectfully, only with the cultural elements described. No text, no letters, no speech bubbles.`.slice(0,1100)}
 const FREE_GAP=47000;
 async function waitFor(ms,onWait){for(let w=ms;w>0;w-=1000){onWait(Math.ceil(w/1000));await sleep(Math.min(1000,w))}}
 async function freeImage(prompt,onWait,sd){const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=800&height=600&seed=${sd}&nologo=true&model=flux`;
@@ -432,7 +433,7 @@ async function puterImage(prompt){if(!puterReady())throw new Error('puter off');
 async function gemImage(prompt){const j=await gemini($('im').value.trim()||'gemini-2.5-flash-image',{contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:['IMAGE'],imageConfig:{aspectRatio:'4:3'}}});
   const part=(j.candidates?.[0]?.content?.parts||[]).find(x=>x.inlineData||x.inline_data);if(!part)throw new Error('noimg');const d=part.inlineData||part.inline_data;
   const bin=atob(d.data);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:d.mimeType||d.mime_type||'image/png'})}
-async function drawOne(i,run,sd=seed+i){const p=script.panels[i],box=$('grid').children[i];if(!box)return;box.querySelector('img')?.remove();box.querySelector('.redo')?.remove();box.querySelector('.wait')?.remove();
+async function drawOne(i,run,sd=seed+i){const p=script.panels[i],box=$('grid').children[i]?.querySelector('.pic');if(!box)return;box.querySelector('img')?.remove();box.querySelector('.redo')?.remove();box.querySelector('.wait')?.remove();
   const w=document.createElement('div');w.className='wait run';w.textContent=t('drawing')+' '+(i+1)+'/'+script.panels.length;box.appendChild(w);imgs[i]=null;ready();
   try{const prompt=imgPrompt(p);let b=null;
     const onQ=q=>{if(q>0){w.classList.remove('run');w.textContent=t('queue')+' '+q+t('sec')}else{w.classList.add('run');w.textContent=t('drawing')+' '+(i+1)+'/'+script.panels.length}};
@@ -451,7 +452,7 @@ function fillHead(){if(!script)return;$('sT').textContent=script.title||t('title
 function syncText(i){pngCache=null;const f=$('grid').children[i];if(!f)return;f.querySelector('.cap').textContent=script.panels[i].caption;f.querySelector('.bal').textContent=script.panels[i].speech}
 $('draw').onclick=async()=>{if(!script)return;const run=++drawRun;$('draw').disabled=true;imgs=new Array(script.panels.length).fill(null);
   const g=$('grid');g.textContent='';const n=script.panels.length;g.style.setProperty('--c',n===4?2:n===6?3:n);
-  script.panels.forEach(()=>{const f=document.createElement('div');f.className='f';const c=document.createElement('div');c.className='cap';const b=document.createElement('div');b.className='bal';f.append(c,b);g.appendChild(f)});
+  script.panels.forEach(()=>{const f=document.createElement('div');f.className='f';const pic=document.createElement('div');pic.className='pic';const b=document.createElement('div');b.className='bal';pic.appendChild(b);const c=document.createElement('div');c.className='cap';f.append(pic,c);g.appendChild(f)});
   script.panels.forEach((_,i)=>syncText(i));fillHead();$('m3').textContent='';
   $('p3').classList.remove('hidden');$('p3').scrollIntoView({behavior:'smooth'});
   for(let i=0;i<n;i++){if(run!==drawRun)break;await drawOne(i,run)}ready();$('draw').disabled=false};
@@ -461,14 +462,16 @@ const CAJU=[['M17 27C13 41 18 58 32 60C46 58 51 41 47 27C40 22 24 22 17 27Z','#d
 function wrapT(x,s,max){const w=s.split(/\s+/),o=[];let l='';for(const p of w){const k=l?l+' '+p:p;if(x.measureText(k).width>max&&l){o.push(l);l=p}else l=k}if(l)o.push(l);return o}
 function tbox(x,s,X,Y,max,fill,round,fromBottom){s=String(s||'').trim();if(!s)return;x.font='700 24px "Comic Neue",sans-serif';const ls=wrapT(x,s,max-24);if(!ls.length)return;const h=ls.length*28+16,w=Math.min(max,Math.max(...ls.map(l=>x.measureText(l).width))+24);
   const y=fromBottom?Y-h:Y,xx=fromBottom?X-w:X;x.fillStyle=fill;x.strokeStyle='#16201a';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(xx,y,w,h,round):x.rect(xx,y,w,h);x.fill();x.stroke();x.fillStyle='#16201a';ls.forEach((l,i)=>x.fillText(l,xx+12,y+30+i*28))}
-async function render(){const n=script.panels.length,c=n===4?2:n===6?3:n,r=Math.ceil(n/c),W=800,H=600,G=24,P=32,TOP=100,BOT=56;
+async function render(){const n=script.panels.length,c=n===4?2:n===6?3:n,r=Math.ceil(n/c),W=800,IH=600,CH=120,H=IH+CH,G=24,P=32,TOP=100,BOT=56;
   const cv=document.createElement('canvas');cv.width=P*2+c*W+(c-1)*G;cv.height=TOP+r*H+(r-1)*G+BOT+P;const x=cv.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);await Promise.race([document.fonts.ready,sleep(1500)]);
   x.save();x.translate(P,18);x.scale(1,1);CAJU.forEach(([d,f])=>{x.fillStyle=f;x.fill(new Path2D(d))});x.restore();
   x.fillStyle='#16201a';x.font='40px "Archivo Black",sans-serif';x.fillText($('sT').textContent,P+76,66);x.font='600 22px Inter,sans-serif';x.textAlign='right';x.fillText($('sW').textContent,cv.width-P,64);x.textAlign='left';
   script.panels.forEach((p,i)=>{const X=P+(i%c)*(W+G),Y=TOP+Math.floor(i/c)*(H+G);const im=imgs[i];const s=Math.max(W/im.naturalWidth,H/im.naturalHeight),sw=W/s,sh=H/s;
-    x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,X,Y,W,H);x.lineWidth=6;x.strokeStyle='#16201a';x.strokeRect(X,Y,W,H);
-    tbox(x,p.caption,X+3,Y+3,W*.75,'#fdf1d8',0,false);tbox(x,p.speech,X+W-14,Y+H-14,W*.68,'#fff',22,true)});
+    x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,X,Y,W,IH);x.fillStyle='#fdf1d8';x.fillRect(X,Y+IH,W,CH);
+    x.font='700 26px "Comic Neue",sans-serif';x.fillStyle='#16201a';let ls=wrapT(x,String(p.caption||'').trim(),W-32);if(ls.length>3){ls=ls.slice(0,3);ls[2]=ls[2].replace(/\s*\S*$/,'')+'...'}ls.forEach((l,k)=>x.fillText(l,X+16,Y+IH+38+k*32));
+    x.lineWidth=6;x.strokeStyle='#16201a';x.strokeRect(X,Y,W,H);x.beginPath();x.moveTo(X,Y+IH);x.lineTo(X+W,Y+IH);x.stroke();
+    tbox(x,p.speech,X+W-14,Y+IH-14,W*.68,'#fff',22,true)});
   x.font='600 20px Inter,sans-serif';x.fillStyle='#566057';x.fillText($('cred').textContent,P,cv.height-P+4);
   return new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png')}catch(e){no(e)}})}
 function fname(){return('caju '+(script.title||'historia')).replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-').slice(0,60)||'caju-historia'}
