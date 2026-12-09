@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histórias em tirinhas</title>
+<meta name="description" content="Conte uma história falando ou digitando e a IA transforma em tirinha. Workshop Amazônia 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Paleta: branco, tinta jenipapo, urucum de acento, verde-rio de apoio.
+   Tipos: Archivo Black (títulos), Inter (texto), Comic Neue (balões).
+   Página em coluna única: contar, revisar, desenhar, baixar. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121518);--ink:light-dark(#171b22,#eef0ec);--soft:light-dark(#f2f4f1,#1c2126);--line:light-dark(#171b22,#d9dcd6);--mute:light-dark(#5b6168,#a3a9ae);--uru:light-dark(#c2361b,#ff7a5c);--rio:light-dark(#0f6b62,#5fc9b9);--card:light-dark(#fff,#181c21)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+button,select,textarea,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 18px;border:2px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;font-weight:700}
+button.main{background:var(--uru);border-color:var(--uru);color:#fff}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--rio);outline-offset:2px}
+.note{font-size:13px;color:var(--mute)}.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--line);padding:14px max(5vw,16px)}
+.logo{width:56px;height:56px;border-radius:50%;border:2px dashed var(--mute);display:grid;place-items:center;overflow:hidden;cursor:pointer;flex:none;font-size:11px;color:var(--mute);text-align:center;line-height:1.1}
+.logo img{width:100%;height:100%;object-fit:cover}
+.grp{flex:1 1 220px}.grp input{border:0;border-bottom:2px dashed var(--mute);background:none;font-family:"Archivo Black",sans-serif;font-size:22px;width:100%;padding:2px 0}
+.ev{font-size:13px;color:var(--mute)}
+.lang{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}.lang button{border:0;border-radius:0;min-width:52px}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px)}.hero p{max-width:56ch;font-size:17px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.steps li::before{content:counter(s) " ";color:var(--uru)}
+.demo{border:3px solid var(--line);aspect-ratio:4/3;position:relative;box-shadow:8px 8px 0 var(--uru)}
+.demo svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+
+.panel{border:3px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);background:var(--card);margin-bottom:22px}
+.panel h2{font-size:clamp(22px,3vw,30px);margin-bottom:10px}
+textarea{width:100%;min-height:180px;border:2px solid var(--line);border-radius:10px;padding:12px;background:var(--soft);resize:vertical}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.field{display:grid;gap:4px;font-size:14px;font-weight:600}
+select,.field input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card)}
+.mic[aria-pressed=true]{background:var(--uru);border-color:var(--uru);color:#fff}
+.live{font-style:italic;color:var(--mute);min-height:1.5em;margin:6px 0 0}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.msg{margin-top:10px;font-weight:600;color:var(--uru);min-height:1.5em}
+details.cfg{margin-top:14px;border-top:2px solid var(--soft);padding-top:10px}
+details.cfg summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.cfgGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+
+.qs{display:grid;gap:14px}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;border-top:2px solid var(--soft);padding-top:12px}
+.q b{font-family:"Archivo Black",sans-serif;font-size:28px;color:var(--uru)}
+.q label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.q input,.q textarea{width:100%;min-height:44px;border:2px solid var(--line);border-radius:8px;padding:8px;background:var(--soft);color:var(--ink);font-size:16px;font-weight:400}
+.q textarea{min-height:70px}
+.char textarea{min-height:70px}
+
+.strip{border:3px solid var(--line);background:#fff;padding:14px;color:#171b22}
+.stitle{font-family:"Archivo Black",sans-serif;font-size:clamp(18px,2.6vw,26px);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stitle span{display:flex;align-items:center;gap:10px}.stitle img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.stitle small{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#5b6168}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(var(--c,2),minmax(0,1fr))}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.f{border:3px solid #171b22;position:relative;aspect-ratio:4/3;background:#eef0ec;overflow:hidden}
+.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap,.bal{position:absolute;font-family:"Comic Neue",sans-serif;font-weight:700;font-size:clamp(12px,1.5vw,15px);line-height:1.2;color:#171b22;background:#fff;border:2px solid #171b22;z-index:2}
+.cap{top:0;left:0;max-width:78%;padding:5px 8px;background:#fdf3d0}
+.bal{bottom:10px;right:10px;max-width:70%;padding:6px 10px;border-radius:16px}
+.bal:empty,.cap:empty{display:none}
+.wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:14px;color:#5b6168;text-align:center;padding:10px}
+.wait.run::after{content:"";position:absolute;bottom:0;left:0;height:4px;width:30%;background:#c2361b;animation:ld 1.2s ease-in-out infinite alternate}
+@keyframes ld{to{left:70%}}
+.redo{position:absolute;top:6px;right:6px;min-height:36px;padding:0 10px;font-size:13px;background:#fff;color:#171b22;border-color:#171b22;z-index:3}
+.credit{font-size:12px;color:#5b6168;margin-top:8px}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.about h3{font-size:20px;margin-bottom:6px}
+footer{border-top:3px solid var(--line);font-size:13px;color:var(--mute)}
+@media print{.top .lang,.hero,#p1,#p2,.row,.msg,.about,footer,.redo,.note{display:none!important}.panel{border:0;padding:0}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <label class="logo" id="logoBox" title="Logo"><span data-t="logo">sua logo</span><input type="file" id="logoIn" accept="image/*" hidden></label>
+  <div class="grp"><input id="grp" aria-label="Nome do grupo" placeholder="Nome do grupo"><div class="ev">Workshop Amazônia 2026 · Saberes e Tecnologias · Alter do Chão</div></div>
+  <div class="lang" role="group" aria-label="Idioma"><button id="lPT" aria-pressed="true">PT</button><button id="lEN" aria-pressed="false">EN</button></div>
+</header>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1 data-t="h1">Conte uma história. Ela vira tirinha.</h1>
+    <p data-t="lead">Fale ou escreva a história do seu jeito. A IA divide em quadros, você revisa o texto e só então ela desenha. A tirinha é sua: nada fica guardado neste site.</p>
+    <ol class="steps"><li data-t="s1">Contar</li><li data-t="s2">Revisar quadros</li><li data-t="s3">Desenhar</li><li data-t="s4">Baixar</li></ol>
+  </div>
+  <div class="demo" aria-hidden="true"><svg viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#f6c453"/><circle cx="320" cy="70" r="34" fill="#fff3c4"/>
+    <path d="M0 170 Q100 140 200 165 T400 160 V300 H0Z" fill="#0f6b62"/><path d="M0 200 Q120 185 230 205 T400 200 V300 H0Z" fill="#0b4f48"/>
+    <path d="M40 120 q20-60 40 0 q20-50 40 0 q15-40 30 5 V175 H40Z" fill="#1d5a2c"/>
+    <g fill="#171b22"><ellipse cx="250" cy="232" rx="70" ry="9" opacity=".35"/><path d="M185 222 h130 l-18 14 h-94z"/></g>
+    <g transform="translate(240 160)"><circle r="13" fill="#7a4a2e"/><path d="M-12 -4 q12-14 24 0" fill="#171b22"/><path d="M-14 14 h28 l4 46 h-36z" fill="#c2361b"/><path d="M12 22 l36 20" stroke="#7a4a2e" stroke-width="6" stroke-linecap="round"/><path d="M44 40 l10 30" stroke="#171b22" stroke-width="4"/></g>
+    <rect x="12" y="12" width="190" height="34" fill="#fff" stroke="#171b22" stroke-width="3"/><text x="22" y="35" font-family="Comic Neue,sans-serif" font-weight="700" font-size="15" fill="#171b22">Naquele tempo, o rio...</text>
+  </svg></div>
+</div></section>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="panel" id="p1">
+  <h2 data-t="t1">1. Conte a história</h2>
+  <textarea id="story" placeholder="Era uma vez..." aria-label="História"></textarea>
+  <p class="live" id="live" aria-live="polite"></p>
+  <div class="row">
+    <button class="mic hidden" id="mic" aria-pressed="false" data-t="mic">Falar</button>
+    <label class="field hidden" id="slWrap"><span data-t="sl">Língua da fala</span><select id="sl"><option value="pt-BR">Português</option><option value="en-GB">English</option><option value="es-ES">Español</option></select></label>
+    <button id="ex" data-t="ex">Usar exemplo</button>
+    <label class="field"><span data-t="who">Quem conta (opcional)</span><input id="who"></label>
+    <label class="field"><span data-t="nq">Quadros</span><select id="nq"><option>3</option><option selected>4</option><option>6</option></select></label>
+    <label class="field"><span data-t="st">Estilo</span><select id="sty"><option value="flat" data-t="st1">Cores chapadas</option><option value="wood" data-t="st2">Gravura em preto e branco</option><option value="soft" data-t="st3">Aquarela suave</option></select></label>
+  </div>
+  <p class="note" id="micNote" data-t="micnote">Para falar, use o Chrome ou o Edge. Em outro navegador, digite ou cole a transcrição.</p>
+  <label class="chk"><input type="checkbox" id="ok"><span data-t="ok">A história é minha, ou quem contou autorizou o uso. Entendo que a IA ajuda a ilustrar e que a tirinha pode ser corrigida antes de compartilhar.</span></label>
+  <div class="row"><button class="main" id="go" data-t="go">Dividir em quadros</button></div>
+  <div class="msg" id="m1" role="status"></div>
+  <details class="cfg"><summary data-t="cfg">Configurações de IA</summary>
+    <p class="note" data-t="cfgnote">Sem chave, o site usa o Pollinations, gratuito e sem cadastro (um desenho a cada 15 segundos). Com uma chave do Google AI Studio, usa o Gemini. A chave fica só neste navegador.</p>
+    <div class="cfgGrid">
+      <label class="field"><span data-t="tp">Roteiro</span><select id="tp"><option value="free" data-t="tpFree">Gratuito (Pollinations)</option><option value="gemini">Gemini</option><option value="local" data-t="tpLocal">Sem IA (divide por frases)</option></select></label>
+      <label class="field"><span data-t="ip">Imagens</span><select id="ip"><option value="free" data-t="ipFree">Gratuito (Pollinations)</option><option value="gemini">Gemini</option></select></label>
+      <label class="field"><span data-t="key">Chave do Gemini</span><input id="key" type="password" autocomplete="off" placeholder="AIza..."></label>
+      <label class="field"><span data-t="tm">Modelo de texto</span><input id="tm" value="gemini-2.5-flash"></label>
+      <label class="field"><span data-t="im">Modelo de imagem</span><input id="im" value="gemini-2.5-flash-image"></label>
+    </div>
+    <div class="row"><button id="forget" data-t="forget">Apagar chave deste navegador</button></div>
+  </details>
+</section>
+
+<section class="panel hidden" id="p2">
+  <h2 data-t="t2">2. Revise os quadros</h2>
+  <p class="note" data-t="rev">Corrija o que a IA entendeu errado. Nomes, lugares e falas devem ficar como quem contou quer.</p>
+  <label class="field char"><span data-t="chars">Personagens e lugar (como devem aparecer em todos os quadros)</span><textarea id="chars"></textarea></label>
+  <div class="qs" id="qs"></div>
+  <div class="row"><button class="main" id="draw" data-t="draw">Desenhar os quadros</button><button id="back" data-t="back">Voltar ao texto</button></div>
+  <div class="msg" id="m2" role="status"></div>
+</section>
+
+<section class="panel hidden" id="p3">
+  <h2 data-t="t3">3. Sua tirinha</h2>
+  <div class="strip" id="strip"><p class="stitle"><span id="sT"></span><small id="sW"></small></p><div class="grid" id="grid"></div><p class="credit" id="cred"></p></div>
+  <div class="row"><button class="main" id="dl" data-t="dl" disabled>Baixar PNG</button><button id="share" class="hidden" data-t="share" disabled>Compartilhar</button><button id="pr" data-t="pr">Imprimir</button><button id="copy" data-t="copy">Copiar texto</button><button id="new" data-t="new">Nova história</button></div>
+  <div class="msg" id="m3" role="status"></div>
+</section>
+</div></main>
+
+<section class="band" style="background:var(--soft)"><div class="wrap about">
+  <div><h3 data-t="a1">Sobre</h3><p data-t="a1t">Protótipo feito para o Workshop Amazônia 2026. Lideranças e pesquisadores contam histórias e a IA ajuda a transformar a fala em quadrinhos.</p></div>
+  <div><h3 data-t="a2">A história é de quem conta</h3><p data-t="a2t">Seguimos os princípios CARE de dados indígenas: quem conta decide o que entra, revisa cada quadro e leva a tirinha. O site não guarda histórias nem imagens.</p></div>
+  <div><h3 data-t="a3">Limites da IA</h3><p data-t="a3t">Modelos de imagem erram detalhes e repetem estereótipos. Por isso o roteiro passa por revisão antes do desenho, e cada quadro pode ser refeito.</p></div>
+</div></section>
+<footer class="band" style="padding-block:18px"><div class="wrap" id="foot">Workshop Amazônia 2026 · LIIS/UFPA</div></footer>
+
+<script>
+{
+const T={pt:{logo:"sua logo",h1:"Conte uma história. Ela vira tirinha.",lead:"Fale ou escreva a história do seu jeito. A IA divide em quadros, você revisa o texto e só então ela desenha. A tirinha é sua: nada fica guardado neste site.",s1:"Contar",s2:"Revisar quadros",s3:"Desenhar",s4:"Baixar",t1:"1. Conte a história",ph:"Era uma vez...",mic:"Falar",micOn:"Parar",sl:"Língua da fala",ex:"Usar exemplo",who:"Quem conta (opcional)",nq:"Quadros",st:"Estilo",st1:"Cores chapadas",st2:"Gravura em preto e branco",st3:"Aquarela suave",micnote:"Para falar, use o Chrome ou o Edge. Em outro navegador, digite ou cole a transcrição.",ok:"A história é minha, ou quem contou autorizou o uso. Entendo que a IA ajuda a ilustrar e que a tirinha pode ser corrigida antes de compartilhar.",go:"Dividir em quadros",cfg:"Configurações de IA",cfgnote:"Sem chave, o site usa o Pollinations, gratuito e sem cadastro (um desenho a cada 15 segundos). Com uma chave do Google AI Studio, usa o Gemini. A chave fica só neste navegador.",tp:"Roteiro",tpFree:"Gratuito (Pollinations)",tpLocal:"Sem IA (divide por frases)",ip:"Imagens",ipFree:"Gratuito (Pollinations)",key:"Chave do Gemini",tm:"Modelo de texto",im:"Modelo de imagem",forget:"Apagar chave deste navegador",t2:"2. Revise os quadros",rev:"Corrija o que a IA entendeu errado. Nomes, lugares e falas devem ficar como quem contou quer.",chars:"Personagens e lugar (como devem aparecer em todos os quadros)",draw:"Desenhar os quadros",back:"Voltar ao texto",t3:"3. Sua tirinha",dl:"Baixar PNG",share:"Compartilhar",pr:"Imprimir",copy:"Copiar texto",new:"Nova história",scene:"Cena (o que se vê)",cap:"Legenda do narrador",sp:"Fala no balão (opcional)",a1:"Sobre",a1t:"Protótipo feito para o Workshop Amazônia 2026. Lideranças e pesquisadores contam histórias e a IA ajuda a transformar a fala em quadrinhos.",a2:"A história é de quem conta",a2t:"Seguimos os princípios CARE de dados indígenas: quem conta decide o que entra, revisa cada quadro e leva a tirinha. O site não guarda histórias nem imagens.",a3:"Limites da IA",a3t:"Modelos de imagem erram detalhes e repetem estereótipos. Por isso o roteiro passa por revisão antes do desenho, e cada quadro pode ser refeito.",short:"Conte um pouco mais: pelo menos duas frases.",need:"Marque a autorização antes de continuar.",nokey:"Coloque a chave do Gemini nas configurações, ou escolha a opção gratuita.",split:"Lendo a história...",fallback:"A IA de texto não respondeu. Dividi a história por frases; revise os quadros.",drawing:"Desenhando quadro",queue:"Na fila, começa em",sec:"s",err:"Não consegui desenhar este quadro. Toque em Refazer.",redo:"Refazer",by:"Contada por",saved:"Tirinha baixada.",copied:"Texto copiado.",taint:"O navegador bloqueou a montagem do PNG. Use Imprimir e salve como PDF.",title:"Tirinha",sample:"exemplo inventado para teste",micErr:"O microfone não foi liberado. Digite a história ou libere o microfone no navegador.",credit:"Imagens geradas por IA"},
+en:{logo:"your logo",h1:"Tell a story. It becomes a comic strip.",lead:"Speak or type the story your way. The AI splits it into panels, you review the text, and only then does it draw. The strip is yours: nothing is stored on this site.",s1:"Tell",s2:"Review panels",s3:"Draw",s4:"Download",t1:"1. Tell the story",ph:"Once upon a time...",mic:"Speak",micOn:"Stop",sl:"Spoken language",ex:"Use example",who:"Storyteller (optional)",nq:"Panels",st:"Style",st1:"Flat colours",st2:"Black and white print",st3:"Soft watercolour",micnote:"To speak, use Chrome or Edge. In other browsers, type or paste the transcript.",ok:"The story is mine, or the storyteller agreed to its use. I understand the AI helps illustrate it and the strip can be corrected before sharing.",go:"Split into panels",cfg:"AI settings",cfgnote:"Without a key, the site uses Pollinations, free and with no sign-up (one drawing every 15 seconds). With a Google AI Studio key, it uses Gemini. The key stays in this browser only.",tp:"Script",tpFree:"Free (Pollinations)",tpLocal:"No AI (split by sentence)",ip:"Images",ipFree:"Free (Pollinations)",key:"Gemini key",tm:"Text model",im:"Image model",forget:"Remove key from this browser",t2:"2. Review the panels",rev:"Fix anything the AI got wrong. Names, places and lines should stay the way the storyteller wants.",chars:"Characters and place (how they look in every panel)",draw:"Draw the panels",back:"Back to the text",t3:"3. Your strip",dl:"Download PNG",share:"Share",pr:"Print",copy:"Copy text",new:"New story",scene:"Scene (what we see)",cap:"Narrator caption",sp:"Speech balloon (optional)",a1:"About",a1t:"Prototype made for Workshop Amazônia 2026. Leaders and researchers tell stories and the AI helps turn speech into comics.",a2:"The story belongs to the teller",a2t:"We follow the CARE principles for Indigenous data: the teller decides what goes in, reviews every panel and keeps the strip. The site stores no stories or images.",a3:"AI limits",a3t:"Image models get details wrong and repeat stereotypes. That is why the script is reviewed before drawing, and every panel can be redone.",short:"Tell a little more: at least two sentences.",need:"Tick the consent box first.",nokey:"Add the Gemini key in the settings, or choose the free option.",split:"Reading the story...",fallback:"The text AI did not answer. I split the story by sentence; please review the panels.",drawing:"Drawing panel",queue:"Queued, starts in",sec:"s",err:"Could not draw this panel. Tap Redo.",redo:"Redo",by:"Told by",saved:"Strip downloaded.",copied:"Text copied.",taint:"The browser blocked building the PNG. Use Print and save as PDF.",title:"Comic strip",sample:"made-up example for testing",micErr:"The microphone was not allowed. Type the story or allow the microphone in the browser.",credit:"AI-generated images"}};
+const EX={pt:"Quando eu era pequena, meu avô me levava de canoa para pescar no rio antes do sol nascer. Um dia a neblina estava tão grossa que a gente não via a margem. Meu avô parou de remar e disse: escuta. Ouvimos um pássaro cantando do lado esquerdo, e ele falou que aquele pássaro mora perto da nossa praia. Seguimos o canto e chegamos em casa. Hoje, quando tem neblina, eu ainda escuto os pássaros antes de remar.",en:"When I was little, my grandfather took me fishing by canoe before sunrise. One day the fog was so thick we could not see the shore. My grandfather stopped paddling and said: listen. We heard a bird singing on the left, and he said that bird lives near our beach. We followed the song and got home. Today, when there is fog, I still listen for the birds before I paddle."};
+const $=id=>document.getElementById(id);
+let pngCache=null,L='pt',script=null,imgs=[],blobs=[],seed=Math.floor(Math.random()*1e6),lastFree=0,rec=null,listening=false,drawRun=0;
+const t=k=>T[L][k]||k;
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* idioma */
+function lang(l){L=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';$('lPT').setAttribute('aria-pressed',l==='pt');$('lEN').setAttribute('aria-pressed',l==='en');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('story').placeholder=t('ph');$('grp').placeholder=l==='pt'?'Nome do grupo':'Group name';
+  $('mic').textContent=listening?t('micOn'):t('mic');put('tir-lang',l);if(script)renderQs();document.querySelectorAll('.redo').forEach(b=>b.textContent=t('redo'));if(!get('tir-sl'))$('sl').value=l==='pt'?'pt-BR':'en-GB';}
+$('lPT').onclick=()=>lang('pt');$('lEN').onclick=()=>lang('en');
+
+/* grupo e logo */
+$('grp').value=get('tir-grp')||'';$('grp').oninput=()=>{put('tir-grp',$('grp').value);pngCache=null;if(script)fillHead()};
+function showLogo(u){const old=$('logoBox').querySelector('img,span');const n=new Image();n.src=u;n.alt='';old.replaceWith(n)}
+const lg=get('tir-logo');if(lg&&lg.startsWith('data:image/'))showLogo(lg);
+$('logoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=200;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);const u=c.toDataURL('image/png');put('tir-logo',u);showLogo(u);if(script)fillHead()};im.src=r.result};r.readAsDataURL(f)};
+
+/* configurações */
+const cfg=['tp','ip','key','tm','im'];cfg.forEach(k=>{const v=get('tir-'+k);if(v)$(k).value=v;$(k).onchange=()=>put('tir-'+k,$(k).value)});
+$('forget').onclick=()=>{$('key').value='';put('tir-key',null);if($('tp').value==='gemini'){$('tp').value='free';put('tir-tp','free')}if($('ip').value==='gemini'){$('ip').value='free';put('tir-ip','free')}};
+$('ex').onclick=()=>{$('story').value=EX[L];$('m1').textContent='('+t('sample')+')'};
+
+/* voz */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){$('mic').classList.remove('hidden');$('slWrap').classList.remove('hidden');$('micNote').classList.add('hidden');const sv=get('tir-sl');if(sv)$('sl').value=sv;$('sl').onchange=()=>put('tir-sl',$('sl').value)}
+function micUi(on){listening=on;$('mic').setAttribute('aria-pressed',on);$('mic').textContent=on?t('micOn'):t('mic');if(!on)$('live').textContent=''}
+const isAndroid=/Android/i.test(navigator.userAgent);
+function startRec(){rec=new SR();rec.lang=$('sl').value;rec.continuous=!isAndroid;rec.interimResults=true;rec._keep=true;
+  const base=$('story').value.trim();
+  rec.onresult=e=>{const fins=[];let tmp='';for(let i=0;i<e.results.length;i++){const r=e.results[i],x=r[0].transcript.trim();if(r.isFinal){if(x)fins.push(x)}else tmp+=' '+x}
+    if(fins.length){const fin=isAndroid?fins[fins.length-1]:fins.join(' ');$('story').value=(base+' '+fin).trim();pngCache=null}$('live').textContent=tmp.trim()};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')$('m1').textContent=t('micErr');if(e.error!=='no-speech')rec._keep=false};
+  rec.onend=()=>{if(listening&&rec&&rec._keep){try{startRec();return}catch(x){}}micUi(false)};
+  rec.start()}
+$('mic').onclick=()=>{if(!SR)return;if(listening){if(rec){rec._keep=false;rec.stop()}return}
+  try{startRec();micUi(true)}catch(x){micUi(false)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&listening&&rec){rec._keep=false;rec.stop()}});
+
+/* IA */
+const RULES=`Respect rules: the storyteller owns this story. Keep their names, places and words. Do not add cultural details (clothing, body paint, headdresses, rituals, beliefs) that the story does not state. Show Indigenous and traditional people as real, specific, contemporary people, never as a stereotype, mascot or exotic figure. No violence beyond what the story states, no nudity.`;
+function pickJSON(s){s=String(s||'').replace(/```json|```/g,'');const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)throw new Error('json');return JSON.parse(s.slice(a,b+1))}
+async function gemini(model,body){const k=$('key').value.trim();if(!k)throw new Error('nokey');const c=new AbortController(),to=setTimeout(()=>c.abort(),90000);
+  try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(k)}`,{method:'POST',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j}finally{clearTimeout(to)}}
+async function askText(prompt){const p=$('tp').value;
+  if(p==='gemini'){const j=await gemini($('tm').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json'}});return(j.candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('')}
+  if(p==='free'){const c=new AbortController();const to=setTimeout(()=>c.abort(),60000);
+    try{const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify({model:'openai',messages:[{role:'user',content:prompt}],seed})});
+      if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return j.choices?.[0]?.message?.content||''}finally{clearTimeout(to)}}
+  throw new Error('local')}
+function localSplit(story,n){let ss=(story.replace(/\s+/g,' ').match(/[^.!?]+[.!?]*/g)||[]).map(x=>x.trim()).filter(Boolean);
+  if(ss.length<n){const ws=story.trim().split(/\s+/).filter(Boolean),k=Math.min(n,ws.length);ss=Array.from({length:k},(_,i)=>ws.slice(Math.floor(i*ws.length/k),Math.floor((i+1)*ws.length/k)).join(' '))}
+  n=Math.min(n,ss.length);const out=[];
+  for(let i=0;i<n;i++){const part=ss.slice(Math.floor(i*ss.length/n),Math.floor((i+1)*ss.length/n)).join(' ');
+    out.push({scene:part,caption:part.length>150?part.slice(0,147).replace(/\s\S*$/,'')+'...':part,speech:'',speaker:''})}
+  return{title:'',characters:'',panels:out}}
+
+$('go').onclick=async()=>{const s=$('story').value.trim();if(s.split(/[.!?]/).filter(x=>x.trim()).length<2&&s.split(/\s+/).filter(Boolean).length<8){$('m1').textContent=t('short');return}
+  if(!$('ok').checked){$('m1').textContent=t('need');return}
+  if(($('tp').value==='gemini'||$('ip').value==='gemini')&&!$('key').value.trim()){$('m1').textContent=t('nokey');document.querySelector('details.cfg').open=true;return}
+  if(listening&&rec){rec._keep=false;rec.stop()}
+  drawRun++;$('draw').disabled=false;$('p3').classList.add('hidden');
+  const n=+$('nq').value;$('go').disabled=true;$('m1').textContent=t('split');const out=L==='pt'?'Brazilian Portuguese':'English';let r=null,fell=false,errMsg='';
+  try{const txt=await askText(`You turn an oral story into a ${n}-panel comic strip script.\n${RULES}\nWrite captions and speech in ${out}, short (max 18 words each), close to the teller's own words. Speech is optional; use "" when nobody speaks. "scene" is a visual description in English for an illustrator (who, where, action, time of day, camera distance), with no text or letters in the image.\nReturn only JSON: {"title":string,"characters":string (English: each character's age, build, hair, clothes as the story implies, plus the place),"panels":[{"scene":string,"caption":string,"speech":string,"speaker":string}]} with exactly ${n} panels.\n\nStory:\n"""${s}"""`);
+    r=pickJSON(txt);if(!Array.isArray(r.panels)||!r.panels.length)throw new Error('json')}
+  catch(e){errMsg=$('tp').value==='gemini'?String(e.message||''):'';r=localSplit(s,n);fell=$('tp').value!=='local'}
+  script={title:String(r.title||''),characters:String(r.characters||''),panels:r.panels.slice(0,n).map(p=>({scene:String(p.scene||''),caption:String(p.caption||''),speech:String(p.speech||''),speaker:String(p.speaker||'')}))};
+  seed=Math.floor(Math.random()*1e6);$('chars').value=script.characters;renderQs();$('p2').classList.remove('hidden');$('m1').textContent='';$('m2').textContent=fell?t('fallback')+(errMsg?' ('+errMsg+')':''):'';
+  $('go').disabled=false;$('p2').scrollIntoView({behavior:'smooth'})};
+
+function renderQs(){const q=$('qs');q.textContent='';script.panels.forEach((p,i)=>{const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<b>${i+1}</b><div><label>${t('scene')}<textarea data-k="scene"></textarea></label><label>${t('cap')}<input data-k="caption"></label><label>${t('sp')}<input data-k="speech"></label></div>`;
+  d.querySelectorAll('[data-k]').forEach(el=>{el.value=p[el.dataset.k];el.oninput=()=>{p[el.dataset.k]=el.value;syncText(i)};el.onchange=()=>{if(imgs.length&&!imgs.some(x=>!x))ready()}});q.appendChild(d)})}
+$('back').onclick=()=>$('p1').scrollIntoView({behavior:'smooth'});
+$('chars').oninput=()=>{if(script)script.characters=$('chars').value};
+
+/* desenho */
+const STY={flat:'comic strip panel, bold flat colours, thick black outlines, simple clean shapes, warm Amazon palette of river teal, forest green, red and sunset yellow',wood:'comic strip panel, black and white woodcut print, thick black shapes, white carved lines, high contrast',soft:'comic strip panel, soft watercolour illustration, light ink outlines, gentle river and forest colours'};
+function imgPrompt(p){return `${STY[$('sty').value]}. ${script.characters?'Characters and place: '+script.characters+'. ':''}Scene: ${p.scene}. People shown respectfully and realistically, as everyday contemporary people unless the scene says otherwise. Calm empty area in the top-left corner and bottom-right corner. No text, no letters, no speech bubbles, no watermark.`.slice(0,1400)}
+async function freeImage(prompt,onWait,sd){const gap=16000-(Date.now()-lastFree);for(let w=gap;w>0;w-=1000){onWait(Math.ceil(w/1000));await sleep(Math.min(1000,w))}lastFree=Date.now();
+  const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=800&height=600&seed=${sd}&nologo=true&model=flux`;
+  const c=new AbortController();const to=setTimeout(()=>c.abort(),120000);
+  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);const b=await r.blob();if(!b.type.startsWith('image/'))throw new Error('type');return b}finally{clearTimeout(to);lastFree=Date.now()}}
+async function gemImage(prompt){const j=await gemini($('im').value.trim()||'gemini-2.5-flash-image',{contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:['IMAGE'],imageConfig:{aspectRatio:'4:3'}}});
+  const part=(j.candidates?.[0]?.content?.parts||[]).find(x=>x.inlineData||x.inline_data);if(!part)throw new Error('noimg');const d=part.inlineData||part.inline_data;
+  const bin=atob(d.data);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:d.mimeType||d.mime_type||'image/png'})}
+async function drawOne(i,run,sd=seed+i){const p=script.panels[i],box=$('grid').children[i];if(!box)return;box.querySelector('img')?.remove();box.querySelector('.redo')?.remove();box.querySelector('.wait')?.remove();
+  const w=document.createElement('div');w.className='wait run';w.textContent=t('drawing')+' '+(i+1)+'/'+script.panels.length;box.appendChild(w);imgs[i]=null;ready();
+  try{const prompt=imgPrompt(p);let b=null;
+    for(let tries=0;tries<2&&!b;tries++){try{b=$('ip').value==='gemini'?await gemImage(prompt):await freeImage(prompt,q=>w.textContent=t('queue')+' '+q+t('sec'),sd+tries)}catch(e){if(tries)throw e}}
+    if(run!==drawRun)return;blobs[i]=b;const u=URL.createObjectURL(b);const im=new Image();im.alt=p.scene;await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});imgs[i]=im;box.prepend(im);w.remove()}
+  catch(e){if(run!==drawRun)return;w.classList.remove('run');w.textContent=t('err')}
+  const b=document.createElement('button');b.className='redo';b.textContent=t('redo');b.onclick=()=>drawOne(i,drawRun,Math.floor(Math.random()*1e6)).then(ready);box.appendChild(b);ready()}
+function ready(){const off=!imgs.length||imgs.some(x=>!x);$('dl').disabled=off;$('share').disabled=off;pngCache=null;if(!off)render().then(b=>{pngCache=b}).catch(()=>{})}
+function fillHead(){const s=$('sT');s.textContent='';const lgi=get('tir-logo');if(lgi&&lgi.startsWith('data:image/')){const i=new Image();i.src=lgi;i.alt='';s.appendChild(i)}
+  s.appendChild(document.createTextNode($('grp').value||script.title||t('title')));const who=$('who').value.trim();$('sW').textContent=who?t('by')+' '+who:'';
+  $('cred').textContent=[script.title,'Workshop Amazônia 2026',t('credit')].filter(Boolean).join(' · ')}
+function syncText(i){pngCache=null;const f=$('grid').children[i];if(!f)return;f.querySelector('.cap').textContent=script.panels[i].caption;f.querySelector('.bal').textContent=script.panels[i].speech}
+$('draw').onclick=async()=>{if(!script)return;const run=++drawRun;$('draw').disabled=true;imgs=new Array(script.panels.length).fill(null);blobs=[];
+  const g=$('grid');g.textContent='';const n=script.panels.length;g.style.setProperty('--c',n===4?2:n===6?3:n);
+  script.panels.forEach(()=>{const f=document.createElement('div');f.className='f';const c=document.createElement('div');c.className='cap';const b=document.createElement('div');b.className='bal';f.append(c,b);g.appendChild(f)});
+  script.panels.forEach((_,i)=>syncText(i));fillHead();$('m3').textContent='';
+  $('p3').classList.remove('hidden');$('p3').scrollIntoView({behavior:'smooth'});
+  for(let i=0;i<n;i++){if(run!==drawRun)break;await drawOne(i,run)}ready();$('draw').disabled=false};
+
+/* exportar */
+function wrapT(x,s,max){const w=s.split(/\s+/),o=[];let l='';for(const p of w){const k=l?l+' '+p:p;if(x.measureText(k).width>max&&l){o.push(l);l=p}else l=k}if(l)o.push(l);return o}
+function tbox(x,s,X,Y,max,fill,round,fromBottom){s=String(s||'').trim();if(!s)return;x.font='700 24px "Comic Neue",sans-serif';const ls=wrapT(x,s,max-24);if(!ls.length)return;const h=ls.length*28+16,w=Math.min(max,Math.max(...ls.map(l=>x.measureText(l).width))+24);
+  const y=fromBottom?Y-h:Y,xx=fromBottom?X-w:X;x.fillStyle=fill;x.strokeStyle='#171b22';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(xx,y,w,h,round):x.rect(xx,y,w,h);x.fill();x.stroke();x.fillStyle='#171b22';ls.forEach((l,i)=>x.fillText(l,xx+12,y+30+i*28))}
+async function render(){const n=script.panels.length,c=n===4?2:n===6?3:n,r=Math.ceil(n/c),W=800,H=600,G=24,P=32,TOP=96,BOT=56;
+  const cv=document.createElement('canvas');cv.width=P*2+c*W+(c-1)*G;cv.height=TOP+r*H+(r-1)*G+BOT+P;const x=cv.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);await Promise.race([document.fonts.ready,sleep(1500)]);let lx=P;
+  const lgi=$('sT').querySelector('img');if(lgi&&lgi.complete&&lgi.naturalWidth>0){x.save();x.beginPath();x.arc(P+30,50,30,0,7);x.clip();x.drawImage(lgi,P,20,60,60);x.restore();lx=P+76}
+  x.fillStyle='#171b22';x.font='40px "Archivo Black",sans-serif';x.fillText($('sT').textContent,lx,64);x.font='600 22px Inter,sans-serif';x.textAlign='right';x.fillText($('sW').textContent,cv.width-P,62);x.textAlign='left';
+  script.panels.forEach((p,i)=>{const X=P+(i%c)*(W+G),Y=TOP+Math.floor(i/c)*(H+G);const im=imgs[i];const s=Math.max(W/im.naturalWidth,H/im.naturalHeight),sw=W/s,sh=H/s;
+    x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,X,Y,W,H);x.lineWidth=6;x.strokeStyle='#171b22';x.strokeRect(X,Y,W,H);
+    tbox(x,p.caption,X+3,Y+3,W*.75,'#fdf3d0',0,false);tbox(x,p.speech,X+W-14,Y+H-14,W*.68,'#fff',22,true)});
+  x.font='600 20px Inter,sans-serif';x.fillStyle='#5b6168';x.fillText($('cred').textContent,P,cv.height-P+4);
+  return new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png')}catch(e){no(e)}})}
+function fname(){return(($('grp').value||'tirinha')+' '+(script.title||'')).replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-').slice(0,60)||'tirinha'}
+$('dl').onclick=async()=>{$('dl').disabled=true;try{const b=pngCache||await render();const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=fname()+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);$('m3').textContent=t('saved')}catch(e){$('m3').textContent=t('taint')}finally{ready()}};
+if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))$('share').classList.remove('hidden');
+$('share').onclick=async()=>{try{const b=pngCache||await render();pngCache=b;await navigator.share({files:[new File([b],fname()+'.png',{type:'image/png'})],title:$('sT').textContent})}catch(e){if(e.name!=='AbortError')$('m3').textContent=t('taint')}};
+$('pr').onclick=()=>window.print();
+$('copy').onclick=()=>{if(!script)return;const s=[$('sT').textContent,$('sW').textContent,''].concat(script.panels.map((p,i)=>`${i+1}. ${p.caption}${p.speech?' | "'+p.speech+'"':''}`)).join('\n');navigator.clipboard.writeText(s).then(()=>$('m3').textContent=t('copied')).catch(()=>{})};
+$('new').onclick=()=>{drawRun++;script=null;imgs=[];blobs=[];$('story').value='';$('who').value='';$('ok').checked=false;['p2','p3'].forEach(i=>$(i).classList.add('hidden'));$('p1').scrollIntoView({behavior:'smooth'})};
+lang(get('tir-lang')==='en'?'en':'pt');
+}
+</script>
+</body>
+</html>
