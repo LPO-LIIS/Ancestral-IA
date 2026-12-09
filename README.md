@@ -34,7 +34,8 @@ Fica em "Configurações de IA", no fim do passo 1.
 | Imagens | Pollinations (`flux`, gratuito, sem cadastro) | Gemini (modelo `gemini-2.5-flash-image`, editável) |
 
 - Se a IA de texto não responder, o site divide a história por frases e avisa. A pessoa revisa os quadros e segue normalmente.
-- O Pollinations sem cadastro aceita um pedido de imagem a cada 15 segundos, então o site faz fila e mostra a contagem. Uma tirinha de 4 quadros leva cerca de 1 minuto.
+- O Pollinations sem cadastro aceita 1 imagem a cada 45 segundos por IP (limite conferido em 08/12/2026). O site faz fila, mostra a contagem e espera sozinho quando o serviço pede. Uma tirinha de 4 quadros leva cerca de 3 minutos.
+- Atenção no evento: todo mundo no mesmo Wi-Fi divide o mesmo IP, então duas pessoas gerando ao mesmo tempo dobram a espera. Para várias pessoas, use a chave do Gemini.
 - A chave do Gemini é criada em https://aistudio.google.com/apikey. Ela fica salva só no navegador de quem digitou (localStorage). Em computador compartilhado, use o botão "Apagar chave deste navegador" ao sair. Para publicar com chave, restrinja a chave no Google Cloud ao domínio do site (restrição de referenciador HTTP).
 - Os nomes dos modelos mudam com o tempo. Se o Gemini der erro de modelo, troque o nome no campo.
 
