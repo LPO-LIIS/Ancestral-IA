@@ -1,10 +1,22 @@
-# Histórias em tirinhas
+# Ancestral IA · Grupo Cajú · Saberes em histórias
 
-Site de uma página feito para o Workshop Amazônia 2026 (Alter do Chão, 8 a 11/12/2026), a pedido do prof. Marcos Seruffo (LIIS/UFPA).
+Site/protótipo feito para o Workshop Amazônia 2026 (Alter do Chão, 8 a 11/12/2026), a pedido do prof. Marcos Seruffo (LIIS/UFPA).
 
-A pessoa conta uma história falando ou digitando. A IA divide a história em quadros. A pessoa revisa cena, legenda e fala de cada quadro, e só então a IA desenha. No fim, o site monta a tirinha com o nome e a logo do grupo e deixa baixar em PNG, compartilhar, imprimir ou copiar o texto.
+A pessoa conta uma história falando, gravando (inclusive offline) ou digitando. A IA divide a história em 4, 6 ou 8 cenas com falas. A pessoa revisa cena, legenda e fala junto ao conhecedor, e a mesma história sai em quatro formatos:
 
-Tudo fica em um arquivo: `index.html`. Não tem servidor, banco de dados nem build.
+1. **Quadrinhos** (PNG para baixar e compartilhar, texto copiável)
+2. **History board** (cenas numeradas com tomada de câmera)
+3. **Ficha para imprimir** (folha A4 com referências e contexto)
+4. **Cena 3D interativa em WebGL** direto no navegador + **Dados JSON para 3D / WebGL** (Three.js, Unity WebGL, Gaussian Splatting)
+
+O site também traz **6 histórias prontas ilustradas** (o relato do Grupo Cajú + 5 exemplos baseados em práticas amazônicas documentadas nos quatro eixos do saber, com quadro *"O que esta história ensina"*), funcionando 100% sem internet.
+
+## Duas versões para comparar a evolução
+
+- **`index.html` (v2 — Coleta de campo e saídas multimídia):** incorpora a adaptação completa do documento de campo: slogan atualizado (*"O conhecedor conta. O comunicador registra. A história fica."*), consentimento CARE + IA, 8 eixos do saber, envio de áudio do celular e áudio-descrição, **9 perguntas fotográficas da aldeia**, **8 módulos de descrição** (com pergunta falada e escrita, áudio, foto/vídeo e cadastro item a item), revisão com aprovação comunitária, **Desenho animado (`.webm` + `.srt`)**, **História contada (áudio)**, **Quadrinhos PNG**, **History board**, **Ficha PDF** e **Cena 3D WebGL**.
+- **`v1.html` (v1 — Protótipo anterior):** preservado com a logo **Ancestral IA**, as **6 histórias prontas** e a **Cena 3D em WebGL**, acessível pelo seletor `v1 | v2` no topo.
+
+Tudo fica em um arquivo por versão (`index.html` e `v1.html`). Não tem servidor, banco de dados nem build.
 
 ## Como abrir
 
