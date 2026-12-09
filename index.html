@@ -76,7 +76,7 @@ details.cfg summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;
 .wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:14px;color:#5b6168;text-align:center;padding:10px}
 .wait.run::after{content:"";position:absolute;bottom:0;left:0;height:4px;width:30%;background:#c2361b;animation:ld 1.2s ease-in-out infinite alternate}
 @keyframes ld{to{left:70%}}
-.redo{position:absolute;top:6px;right:6px;min-height:36px;padding:0 10px;font-size:13px;background:#fff;color:#171b22;border-color:#171b22;z-index:3}
+.redo{position:absolute;bottom:6px;left:6px;min-height:36px;padding:0 10px;font-size:13px;background:#fff;color:#171b22;border-color:#171b22;z-index:3}
 .credit{font-size:12px;color:#5b6168;margin-top:8px}
 .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
 .about h3{font-size:20px;margin-bottom:6px}
@@ -247,7 +247,7 @@ $('chars').oninput=()=>{if(script)script.characters=$('chars').value};
 
 /* desenho */
 const STY={flat:'comic strip panel, bold flat colours, thick black outlines, simple clean shapes, warm Amazon palette of river teal, forest green, red and sunset yellow',wood:'comic strip panel, black and white woodcut print, thick black shapes, white carved lines, high contrast',soft:'comic strip panel, soft watercolour illustration, light ink outlines, gentle river and forest colours'};
-function imgPrompt(p){return `${STY[$('sty').value]}. ${script.characters?'Characters and place: '+script.characters+'. ':''}Scene: ${p.scene}. People shown respectfully and realistically, as everyday contemporary people unless the scene says otherwise. Calm empty area in the top-left corner and bottom-right corner. No text, no letters, no speech bubbles, no watermark.`.slice(0,1400)}
+function imgPrompt(p){const ch=script.characters?' Characters: '+script.characters.slice(0,350)+'.':'';return `${p.scene}.${ch} ${STY[$('sty').value]}. Amazon rainforest and river setting. People shown respectfully, as real everyday people. No text, no letters, no speech bubbles.`.slice(0,1000)}
 const FREE_GAP=47000;
 async function waitFor(ms,onWait){for(let w=ms;w>0;w-=1000){onWait(Math.ceil(w/1000));await sleep(Math.min(1000,w))}}
 async function freeImage(prompt,onWait,sd){const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=800&height=600&seed=${sd}&nologo=true&model=flux`;
