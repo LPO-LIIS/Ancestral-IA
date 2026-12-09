@@ -3,135 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Histórias em tirinhas</title>
-<meta name="description" content="Conte uma história falando ou digitando e a IA transforma em tirinha. Workshop Amazônia 2026.">
+<title>Grupo Cajú · Saberes em histórias</title>
+<meta name="description" content="Ferramenta do Grupo Cajú (Workshop Amazônia 2026) para registrar relatos de conhecedores indígenas e transformá-los em histórias ilustradas.">
+<meta name="theme-color" content="#1f5a3a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
 <style>
-/* Paleta: branco, tinta jenipapo, urucum de acento, verde-rio de apoio.
+/* Cores do cajú e da mata: verde-mata, laranja do caju, verde-castanha, papel claro.
    Tipos: Archivo Black (títulos), Inter (texto), Comic Neue (balões).
-   Página em coluna única: contar, revisar, desenhar, baixar. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121518);--ink:light-dark(#171b22,#eef0ec);--soft:light-dark(#f2f4f1,#1c2126);--line:light-dark(#171b22,#d9dcd6);--mute:light-dark(#5b6168,#a3a9ae);--uru:light-dark(#c2361b,#ff7a5c);--rio:light-dark(#0f6b62,#5fc9b9);--card:light-dark(#fff,#181c21)}
+   Coluna única: ficha, relato, referências, revisão, história. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111613);--ink:light-dark(#16201a,#eef1ec);--soft:light-dark(#f1f4ef,#1b221d);--line:light-dark(#16201a,#d5dad2);--mute:light-dark(#566057,#a2aba3);--caju:light-dark(#d9461f,#ff7a52);--mata:light-dark(#1f5a3a,#6fcf97);--card:light-dark(#fff,#161c18)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
 button,select,textarea,input{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;padding:0 18px;border:2px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;font-weight:700}
-button.main{background:var(--uru);border-color:var(--uru);color:#fff}button:disabled{opacity:.45;cursor:default}
-button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--rio);outline-offset:2px}
+button.main{background:var(--caju);border-color:var(--caju);color:#fff}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--mata);outline-offset:2px}
 .note{font-size:13px;color:var(--mute)}.hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--line);padding:14px max(5vw,16px)}
-.logo{width:56px;height:56px;border-radius:50%;border:2px dashed var(--mute);display:grid;place-items:center;overflow:hidden;cursor:pointer;flex:none;font-size:11px;color:var(--mute);text-align:center;line-height:1.1}
-.logo img{width:100%;height:100%;object-fit:cover}
-.grp{flex:1 1 220px}.grp input{border:0;border-bottom:2px dashed var(--mute);background:none;font-family:"Archivo Black",sans-serif;font-size:22px;width:100%;padding:2px 0}
-.ev{font-size:13px;color:var(--mute)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--line);padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:12px;flex:1 1 260px}.brand svg{width:52px;height:52px;flex:none}
+.brand b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:24px;display:block;line-height:1.1}
+.ev{font-size:13px;color:var(--mute);line-height:1.3}
 .lang{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}.lang button{border:0;border-radius:0;min-width:52px}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-.hero h1{font-size:clamp(32px,5vw,52px)}.hero p{max-width:56ch;font-size:17px}
+.hero h1{font-size:clamp(30px,4.6vw,48px)}.hero p{max-width:58ch;font-size:17px}
 .steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
-.steps li::before{content:counter(s) " ";color:var(--uru)}
-.demo{border:3px solid var(--line);aspect-ratio:4/3;position:relative;box-shadow:8px 8px 0 var(--uru)}
+.steps li::before{content:counter(s) " ";color:var(--caju)}
+.demo{border:3px solid var(--line);aspect-ratio:4/3;position:relative;box-shadow:8px 8px 0 var(--caju)}
 .demo svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 
 .panel{border:3px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,28px);background:var(--card);margin-bottom:22px}
-.panel h2{font-size:clamp(22px,3vw,30px);margin-bottom:10px}
-textarea{width:100%;min-height:180px;border:2px solid var(--line);border-radius:10px;padding:12px;background:var(--soft);resize:vertical}
+.panel h2{font-size:clamp(22px,3vw,30px);margin-bottom:6px}
+.panel>p.note{margin:0 0 14px}
+textarea{width:100%;min-height:170px;border:2px solid var(--line);border-radius:10px;padding:12px;background:var(--soft);resize:vertical}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .field{display:grid;gap:4px;font-size:14px;font-weight:600}
-select,.field input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card)}
-.mic[aria-pressed=true]{background:var(--uru);border-color:var(--uru);color:#fff}
+select,.field input{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);width:100%}
+.mic[aria-pressed=true],.rec[aria-pressed=true]{background:var(--caju);border-color:var(--caju);color:#fff}
 .live{font-style:italic;color:var(--mute);min-height:1.5em;margin:6px 0 0}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
-.msg{margin-top:10px;font-weight:600;color:var(--uru);min-height:1.5em}
+.msg{margin-top:10px;font-weight:600;color:var(--caju);min-height:1.5em}
+.eixos{display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:12px 0 0}
+.eixos legend{font-size:14px;font-weight:600;margin-bottom:6px;padding:0}
+.eixos label{border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:15px;display:flex;gap:6px;align-items:center}
+.eixos label:has(input:checked){background:var(--mata);border-color:var(--mata);color:#fff}
+.eixos input{accent-color:var(--mata)}
+.net{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.net.off{background:var(--caju);color:#fff}
+.recs{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.recs li{border:2px solid var(--soft);border-radius:10px;padding:10px;display:grid;gap:8px}
+.recs audio{width:100%;height:40px}
+.recs .acts{display:flex;gap:8px;flex-wrap:wrap}.recs .acts button{min-height:40px;font-size:14px;padding:0 12px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--caju)}
 details.cfg{margin-top:14px;border-top:2px solid var(--soft);padding-top:10px}
 details.cfg summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-.cfgGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 
 .qs{display:grid;gap:14px}
 .q{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;border-top:2px solid var(--soft);padding-top:12px}
-.q b{font-family:"Archivo Black",sans-serif;font-size:28px;color:var(--uru)}
+.q b{font-family:"Archivo Black",sans-serif;font-size:28px;color:var(--caju)}
 .q label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
 .q input,.q textarea{width:100%;min-height:44px;border:2px solid var(--line);border-radius:8px;padding:8px;background:var(--soft);color:var(--ink);font-size:16px;font-weight:400}
-.q textarea{min-height:70px}
-.char textarea{min-height:70px}
+.q textarea{min-height:70px}.char textarea{min-height:80px}
 
-.strip{border:3px solid var(--line);background:#fff;padding:14px;color:#171b22}
-.stitle{font-family:"Archivo Black",sans-serif;font-size:clamp(18px,2.6vw,26px);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.stitle span{display:flex;align-items:center;gap:10px}.stitle img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.stitle small{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#5b6168}
+.strip{border:3px solid var(--line);background:#fff;padding:14px;color:#16201a}
+.stitle{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stitle span{display:flex;align-items:center;gap:10px;font-family:"Archivo Black",sans-serif;font-size:clamp(18px,2.6vw,26px)}.stitle svg{width:40px;height:40px}
+.stitle small{font-size:13px;font-weight:600;color:#566057;text-align:right}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(var(--c,2),minmax(0,1fr))}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
-.f{border:3px solid #171b22;position:relative;aspect-ratio:4/3;background:#eef0ec;overflow:hidden}
+.f{border:3px solid #16201a;position:relative;aspect-ratio:4/3;background:#eef1ec;overflow:hidden}
 .f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cap,.bal{position:absolute;font-family:"Comic Neue",sans-serif;font-weight:700;font-size:clamp(12px,1.5vw,15px);line-height:1.2;color:#171b22;background:#fff;border:2px solid #171b22;z-index:2}
-.cap{top:0;left:0;max-width:78%;padding:5px 8px;background:#fdf3d0}
+.cap,.bal{position:absolute;font-family:"Comic Neue",sans-serif;font-weight:700;font-size:clamp(12px,1.5vw,15px);line-height:1.2;color:#16201a;background:#fff;border:2px solid #16201a;z-index:2}
+.cap{top:0;left:0;max-width:78%;padding:5px 8px;background:#fdf1d8}
 .bal{bottom:10px;right:10px;max-width:70%;padding:6px 10px;border-radius:16px}
 .bal:empty,.cap:empty{display:none}
-.wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:14px;color:#5b6168;text-align:center;padding:10px}
-.wait.run::after{content:"";position:absolute;bottom:0;left:0;height:4px;width:30%;background:#c2361b;animation:ld 1.2s ease-in-out infinite alternate}
+.wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:14px;color:#566057;text-align:center;padding:10px}
+.wait.run::after{content:"";position:absolute;bottom:0;left:0;height:4px;width:30%;background:#d9461f;animation:ld 1.2s ease-in-out infinite alternate}
 @keyframes ld{to{left:70%}}
-.redo{position:absolute;bottom:6px;left:6px;min-height:36px;padding:0 10px;font-size:13px;background:#fff;color:#171b22;border-color:#171b22;z-index:3}
-.credit{font-size:12px;color:#5b6168;margin-top:8px}
-.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.about h3{font-size:20px;margin-bottom:6px}
+.redo{position:absolute;bottom:6px;left:6px;min-height:36px;padding:0 10px;font-size:13px;background:#fff;color:#16201a;border-color:#16201a;z-index:3}
+.credit{font-size:12px;color:#566057;margin-top:8px}
+
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+.about h3{font-size:20px;margin-bottom:8px}.about p,.about ul{margin:0 0 8px}.about ul{padding-left:18px}.about li{margin-bottom:4px}
+.about q{font-style:italic;quotes:none}
 footer{border-top:3px solid var(--line);font-size:13px;color:var(--mute)}
-@media print{.top .lang,.hero,#p1,#p2,.row,.msg,.about,footer,.redo,.note{display:none!important}.panel{border:0;padding:0}body{background:#fff}}
+@media print{.top .lang,.hero,#p1,#p2,#p3 .row,.msg,.aboutband,footer,.redo,.note{display:none!important}.panel{border:0;padding:0}body{background:#fff}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="caju" viewBox="0 0 64 64">
+    <path d="M17 27C13 41 18 58 32 60C46 58 51 41 47 27C40 22 24 22 17 27Z" fill="#d9461f"/>
+    <path d="M24 33C22 41 24 49 29 53" stroke="#ffb08a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M21 25C17 13 29 3 38 7C45 10 43 18 36 18C31 18 31 22 34 25Z" fill="#7d8f4e"/>
+  </symbol>
+</defs></svg>
 
 <header class="top">
-  <label class="logo" id="logoBox" title="Logo"><span data-t="logo">sua logo</span><input type="file" id="logoIn" accept="image/*" hidden></label>
-  <div class="grp"><input id="grp" aria-label="Nome do grupo" placeholder="Nome do grupo"><div class="ev">Workshop Amazônia 2026 · Saberes e Tecnologias · Alter do Chão</div></div>
+  <div class="brand"><svg aria-hidden="true"><use href="#caju"/></svg>
+    <div><b>Grupo Cajú</b><div class="ev" data-t="ev">Workshop Amazônia 2026 · Tecnologias inovadoras e ancestrais · Alter do Chão, Pará</div></div></div>
   <div class="lang" role="group" aria-label="Idioma"><button id="lPT" aria-pressed="true">PT</button><button id="lEN" aria-pressed="false">EN</button></div>
 </header>
 
 <section class="band"><div class="wrap hero">
   <div>
-    <h1 data-t="h1">Conte uma história. Ela vira tirinha.</h1>
-    <p data-t="lead">Fale ou escreva a história do seu jeito. A IA divide em quadros, você revisa o texto e só então ela desenha. A tirinha é sua: nada fica guardado neste site.</p>
-    <ol class="steps"><li data-t="s1">Contar</li><li data-t="s2">Revisar quadros</li><li data-t="s3">Desenhar</li><li data-t="s4">Baixar</li></ol>
+    <h1 data-t="h1">O conhecedor conta. O jovem registra. A história fica.</h1>
+    <p data-t="lead">O jovem grava ou escreve o relato de quem guarda o saber. A IA organiza a história em cenas, os dois revisam juntos, e só então a história vira imagem para levar, imprimir ou continuar em outros formatos.</p>
+    <ol class="steps"><li data-t="s1">Registrar</li><li data-t="s2">Revisar juntos</li><li data-t="s3">Gerar a história</li><li data-t="s4">Levar</li></ol>
   </div>
   <div class="demo" aria-hidden="true"><svg viewBox="0 0 400 300">
-    <rect width="400" height="300" fill="#f6c453"/><circle cx="320" cy="70" r="34" fill="#fff3c4"/>
-    <path d="M0 170 Q100 140 200 165 T400 160 V300 H0Z" fill="#0f6b62"/><path d="M0 200 Q120 185 230 205 T400 200 V300 H0Z" fill="#0b4f48"/>
-    <path d="M40 120 q20-60 40 0 q20-50 40 0 q15-40 30 5 V175 H40Z" fill="#1d5a2c"/>
-    <g fill="#171b22"><ellipse cx="250" cy="232" rx="70" ry="9" opacity=".35"/><path d="M185 222 h130 l-18 14 h-94z"/></g>
-    <g transform="translate(240 160)"><circle r="13" fill="#7a4a2e"/><path d="M-12 -4 q12-14 24 0" fill="#171b22"/><path d="M-14 14 h28 l4 46 h-36z" fill="#c2361b"/><path d="M12 22 l36 20" stroke="#7a4a2e" stroke-width="6" stroke-linecap="round"/><path d="M44 40 l10 30" stroke="#171b22" stroke-width="4"/></g>
-    <rect x="12" y="12" width="190" height="34" fill="#fff" stroke="#171b22" stroke-width="3"/><text x="22" y="35" font-family="Comic Neue,sans-serif" font-weight="700" font-size="15" fill="#171b22">Naquele tempo, o rio...</text>
+    <rect width="400" height="300" fill="#f3c766"/><circle cx="330" cy="62" r="30" fill="#fff1c2"/>
+    <path d="M0 175 Q110 150 210 172 T400 165 V300 H0Z" fill="#1f5a3a"/><path d="M0 225 Q120 210 230 228 T400 222 V300 H0Z" fill="#14402a"/>
+    <path d="M18 150 q22-70 44 0 q20-55 42 0 q16-44 32 4 V182 H18Z" fill="#2c6e45"/>
+    <path d="M270 120 l40-30 40 30 v62 h-80z" fill="#a87a45"/><path d="M262 124 l48-38 48 38" fill="none" stroke="#7a5528" stroke-width="8" stroke-linejoin="round"/><rect x="300" y="150" width="20" height="32" fill="#4a3318"/>
+    <g transform="translate(150 150)"><ellipse cx="0" cy="62" rx="40" ry="7" fill="#0c2a1b" opacity=".35"/>
+      <circle cx="0" cy="0" r="15" fill="#7a4a2e"/><path d="M-15 -2 q15-20 30 0" fill="#e8e6e0"/><path d="M-18 16 h36 l6 44 h-48z" fill="#e8e6e0"/><path d="M14 26 l20 16" stroke="#7a4a2e" stroke-width="7" stroke-linecap="round"/></g>
+    <g transform="translate(218 168)"><circle cx="0" cy="0" r="12" fill="#8a5636"/><path d="M-12 -3 q12-14 24 0" fill="#16201a"/><path d="M-13 12 h26 l4 34 h-34z" fill="#d9461f"/><path d="M-12 22 l-14 6" stroke="#8a5636" stroke-width="6" stroke-linecap="round"/><rect x="-36" y="20" width="10" height="16" rx="2" fill="#16201a"/></g>
+    <g fill="none" stroke="#16201a" stroke-width="3" stroke-linecap="round"><path d="M176 118 q8 10 0 20"/><path d="M186 112 q14 16 0 32"/></g>
+    <rect x="12" y="12" width="222" height="34" fill="#fff" stroke="#16201a" stroke-width="3"/><text x="22" y="35" font-family="Comic Neue,sans-serif" font-weight="700" font-size="15" fill="#16201a">Quando surge um imprevisto...</text>
   </svg></div>
 </div></section>
 
 <main class="band" style="padding-top:0"><div class="wrap">
 <section class="panel" id="p1">
-  <h2 data-t="t1">1. Conte a história</h2>
-  <textarea id="story" placeholder="Era uma vez..." aria-label="História"></textarea>
-  <p class="live" id="live" aria-live="polite"></p>
-  <div class="row">
-    <button class="mic hidden" id="mic" aria-pressed="false" data-t="mic">Falar</button>
-    <label class="field hidden" id="slWrap"><span data-t="sl">Língua da fala</span><select id="sl"><option value="pt-BR">Português</option><option value="en-GB">English</option><option value="es-ES">Español</option></select></label>
-    <button id="ex" data-t="ex">Usar exemplo</button>
-    <label class="field"><span data-t="who">Quem conta (opcional)</span><input id="who"></label>
-    <label class="field"><span data-t="nq">Quadros</span><select id="nq"><option>3</option><option selected>4</option><option>6</option></select></label>
-    <label class="field"><span data-t="st">Estilo</span><select id="sty"><option value="flat" data-t="st1">Cores chapadas</option><option value="wood" data-t="st2">Gravura em preto e branco</option><option value="soft" data-t="st3">Aquarela suave</option></select></label>
+  <h2 data-t="t1">1. Quem conta e quem registra</h2>
+  <p class="note" data-t="t1n">Todos os campos são opcionais. O que for preenchido aparece na história e orienta as imagens.</p>
+  <div class="grid2">
+    <label class="field"><span data-t="holder">Conhecedor(a): quem guarda o saber</span><input id="holder" autocomplete="off"></label>
+    <label class="field"><span data-t="youth">Quem registra</span><input id="youth" autocomplete="off"></label>
+    <label class="field"><span data-t="people">Povo / comunidade</span><input id="people" autocomplete="off"></label>
+    <label class="field"><span data-t="rl">Língua do relato</span><select id="rl">
+      <option value="pt-BR">Português</option><option value="es-ES">Español</option><option value="en-GB">English</option><option value="other" data-t="rlOther">Língua indígena / outra</option></select></label>
+    <label class="field hidden" id="rlOtherWrap"><span data-t="rlName">Qual língua?</span><input id="rlName" autocomplete="off"></label>
   </div>
-  <p class="note" id="micNote" data-t="micnote">Para falar, use o Chrome ou o Edge. Em outro navegador, digite ou cole a transcrição.</p>
-  <label class="chk"><input type="checkbox" id="ok"><span data-t="ok">A história é minha, ou quem contou autorizou o uso. Entendo que a IA ajuda a ilustrar e que a tirinha pode ser corrigida antes de compartilhar.</span></label>
-  <div class="row"><button class="main" id="go" data-t="go">Dividir em quadros</button></div>
+  <fieldset class="eixos"><legend data-t="eixo">Eixo do saber</legend>
+    <label><input type="radio" name="eixo" value="corpo"><span data-t="eCorpo">Corpo: ervas e preparos (raizeiro)</span></label>
+    <label><input type="radio" name="eixo" value="mata"><span data-t="eMata">Mata: território e ecologia</span></label>
+    <label><input type="radio" name="eixo" value="espirito"><span data-t="eEsp">Espírito: ritual (pajé)</span></label>
+    <label><input type="radio" name="eixo" value="outro" checked><span data-t="eOutro">Outro</span></label>
+  </fieldset>
+</section>
+
+<section class="panel" id="p1b">
+  <h2 data-t="t2">2. O relato</h2>
+  <p class="note"><span class="net" id="net"></span> <span data-t="t2n">Sem internet, grave o áudio: ele fica guardado neste aparelho até ser transcrito.</span></p>
+  <div class="row" style="margin-top:0">
+    <button class="rec" id="recBtn" aria-pressed="false" data-t="rec">Gravar áudio</button><span class="timer" id="timer" aria-live="polite"></span>
+    <button class="mic hidden" id="mic" aria-pressed="false" data-t="mic">Ditar ao vivo</button>
+    <button id="ex" data-t="ex">Usar o relato do grupo</button>
+  </div>
+  <ul class="recs" id="recs"></ul>
+  <label class="field" style="margin-top:12px"><span data-t="txt">Texto do relato (digite, cole, dite ou transcreva)</span><textarea id="story" aria-label="Relato"></textarea></label>
+  <p class="live" id="live" aria-live="polite"></p>
+  <div class="msg" id="mRec" role="status"></div>
+</section>
+
+<section class="panel" id="p1c">
+  <h2 data-t="t3">3. Referências culturais</h2>
+  <p class="note" data-t="t3n">Descreva como são, do jeito do povo que conta. A IA usa só o que estiver escrito aqui ou no relato, e não inventa cocar, pintura ou ritual que ninguém descreveu.</p>
+  <div class="grid2">
+    <label class="field"><span data-t="rAmb">Ambiente e ecologia</span><input id="rAmb" data-tp="pAmb" placeholder="ex.: beira de igarapé, várzea, mata alta"></label>
+    <label class="field"><span data-t="rArq">Arquitetura</span><input id="rArq" data-tp="pArq" placeholder="ex.: oca de palha, casa de madeira"></label>
+    <label class="field"><span data-t="rVest">Vestimentas</span><input id="rVest" data-tp="pVest" placeholder="ex.: roupa do dia a dia, saia de fibra"></label>
+    <label class="field"><span data-t="rAder">Adereços</span><input id="rAder" data-tp="pAder" placeholder="ex.: cocar de penas de arara usado em festa"></label>
+    <label class="field"><span data-t="rGraf">Grafismo corporal</span><input id="rGraf" data-tp="pGraf" placeholder="ex.: jenipapo em linhas nos braços"></label>
+    <label class="field"><span data-t="rPlant">Plantas, bichos e objetos citados</span><input id="rPlant" data-tp="pPlant" placeholder="ex.: cuia, folha de boldo, arraia"></label>
+  </div>
+  <div class="row">
+    <label class="field"><span data-t="nq">Quadros</span><select id="nq"><option>3</option><option selected>4</option><option>6</option></select></label>
+    <label class="field"><span data-t="st">Estilo do desenho</span><select id="sty"><option value="flat" data-t="st1">Cores chapadas</option><option value="wood" data-t="st2">Gravura em preto e branco</option><option value="soft" data-t="st3">Aquarela suave</option></select></label>
+  </div>
+  <label class="chk"><input type="checkbox" id="ok"><span data-t="ok">O conhecedor autorizou registrar e ilustrar este relato. Vamos revisar juntos cada cena antes de gerar as imagens.</span></label>
+  <div class="row"><button class="main" id="go" data-t="go">Organizar em cenas</button><button id="conn" class="hidden" data-t="conn">Conectar a IA grátis</button><span class="net" id="aiSt"></span></div>
   <div class="msg" id="m1" role="status"></div>
   <details class="cfg"><summary data-t="cfg">Configurações de IA</summary>
-    <p class="note" data-t="cfgnote">Sem chave, o site usa o Pollinations, gratuito e sem cadastro (um desenho a cada 45 segundos, então 4 quadros levam uns 3 minutos). Com uma chave do Google AI Studio, usa o Gemini. A chave fica só neste navegador.</p>
-    <div class="cfgGrid">
-      <label class="field"><span data-t="tp">Roteiro</span><select id="tp"><option value="free" data-t="tpFree">Gratuito (Pollinations)</option><option value="gemini">Gemini</option><option value="local" data-t="tpLocal">Sem IA (divide por frases)</option></select></label>
-      <label class="field"><span data-t="ip">Imagens</span><select id="ip"><option value="free" data-t="ipFree">Gratuito (Pollinations)</option><option value="gemini">Gemini</option></select></label>
+    <p class="note" data-t="cfgnote">Sem chave, o site usa o Pollinations, gratuito e sem cadastro (uma imagem a cada 45 segundos por rede). Com uma chave do Google AI Studio, usa o Gemini, que é mais rápido e também transcreve as gravações. A chave fica só neste navegador.</p>
+    <div class="grid2">
+      <label class="field"><span data-t="tp">Roteiro</span><select id="tp"><option value="puter" selected>Puter (grátis com conta)</option><option value="free" data-t="tpFree">Gratuito (Pollinations)</option><option value="gemini">Gemini</option><option value="local" data-t="tpLocal">Sem IA (divide por frases)</option></select></label>
+      <label class="field"><span data-t="ip">Imagens</span><select id="ip"><option value="puter" selected>Puter (grátis com conta)</option><option value="free" data-t="ipFree">Gratuito (Pollinations)</option><option value="gemini">Gemini</option></select></label>
       <label class="field"><span data-t="key">Chave do Gemini</span><input id="key" type="password" autocomplete="off" placeholder="AIza..."></label>
-      <label class="field"><span data-t="tm">Modelo de texto</span><input id="tm" value="gemini-2.5-flash"></label>
+      <label class="field"><span data-t="tm">Modelo de texto e transcrição</span><input id="tm" value="gemini-2.5-flash"></label>
       <label class="field"><span data-t="im">Modelo de imagem</span><input id="im" value="gemini-2.5-flash-image"></label>
     </div>
     <div class="row"><button id="forget" data-t="forget">Apagar chave deste navegador</button></div>
@@ -139,36 +198,74 @@ footer{border-top:3px solid var(--line);font-size:13px;color:var(--mute)}
 </section>
 
 <section class="panel hidden" id="p2">
-  <h2 data-t="t2">2. Revise os quadros</h2>
-  <p class="note" data-t="rev">Corrija o que a IA entendeu errado. Nomes, lugares e falas devem ficar como quem contou quer.</p>
-  <label class="field char"><span data-t="chars">Personagens e lugar (como devem aparecer em todos os quadros)</span><textarea id="chars"></textarea></label>
+  <h2 data-t="t4">4. Revisem juntos as cenas</h2>
+  <p class="note" data-t="rev">Corrijam o que a IA entendeu errado. Nomes, plantas, lugares e falas devem ficar como o conhecedor quer.</p>
+  <label class="field char"><span data-t="chars">Personagens e lugar (como aparecem em todas as cenas)</span><textarea id="chars"></textarea></label>
   <div class="qs" id="qs"></div>
-  <div class="row"><button class="main" id="draw" data-t="draw">Desenhar os quadros</button><button id="back" data-t="back">Voltar ao texto</button></div>
+  <div class="row"><button class="main" id="draw" data-t="draw">Desenhar a história</button><button id="back" data-t="back">Voltar ao relato</button></div>
   <div class="msg" id="m2" role="status"></div>
 </section>
 
 <section class="panel hidden" id="p3">
-  <h2 data-t="t3">3. Sua tirinha</h2>
-  <div class="strip" id="strip"><p class="stitle"><span id="sT"></span><small id="sW"></small></p><div class="grid" id="grid"></div><p class="credit" id="cred"></p></div>
-  <div class="row"><button class="main" id="dl" data-t="dl" disabled>Baixar PNG</button><button id="share" class="hidden" data-t="share" disabled>Compartilhar</button><button id="pr" data-t="pr">Imprimir</button><button id="copy" data-t="copy">Copiar texto</button><button id="new" data-t="new">Nova história</button></div>
+  <h2 data-t="t5">5. A história</h2>
+  <div class="strip" id="strip"><div class="stitle"><span><svg aria-hidden="true"><use href="#caju"/></svg><i id="sT" style="font-style:normal"></i></span><small id="sW"></small></div><div class="grid" id="grid"></div><p class="credit" id="cred"></p></div>
+  <div class="row"><button class="main" id="dl" data-t="dl" disabled>Baixar PNG</button><button id="share" class="hidden" data-t="share" disabled>Compartilhar</button><button id="pr" data-t="pr">Imprimir</button><button id="copy" data-t="copy">Copiar texto</button><button id="new" data-t="new">Novo relato</button></div>
   <div class="msg" id="m3" role="status"></div>
 </section>
 </div></main>
 
-<section class="band" style="background:var(--soft)"><div class="wrap about">
-  <div><h3 data-t="a1">Sobre</h3><p data-t="a1t">Protótipo feito para o Workshop Amazônia 2026. Lideranças e pesquisadores contam histórias e a IA ajuda a transformar a fala em quadrinhos.</p></div>
-  <div><h3 data-t="a2">A história é de quem conta</h3><p data-t="a2t">Seguimos os princípios CARE de dados indígenas: quem conta decide o que entra, revisa cada quadro e leva a tirinha. O site não guarda histórias nem imagens.</p></div>
-  <div><h3 data-t="a3">Limites da IA</h3><p data-t="a3t">Modelos de imagem erram detalhes e repetem estereótipos. Por isso o roteiro passa por revisão antes do desenho, e cada quadro pode ser refeito.</p></div>
+<section class="band aboutband" style="background:var(--soft)"><div class="wrap about">
+  <div><h3 data-t="a1">O problema</h3>
+    <p data-t="a1a">Como reduzir a quebra na transmissão de saberes entre os mais velhos e os jovens indígenas?</p>
+    <p data-t="a1b">Como fazer o saber ancestral conversar com os dados científicos sobre a ecologia?</p></div>
+  <div><h3 data-t="a2">Como funciona</h3>
+    <p data-t="a2t">O registro exige os dois juntos: o conhecedor conta, o jovem grava, transcreve e revisa as cenas com ele. O resultado sai como tirinha para levar, imprimir ou servir de base para jogos, material pedagógico e cenas em 3D.</p></div>
+  <div><h3 data-t="a3">Grupo Cajú</h3><ul>
+    <li><b>Marcos Seruffo</b>: <span data-t="r1">tecnologia do protótipo</span></li>
+    <li><b>Marcos Lima</b>: <span data-t="r2">histórias reais</span></li>
+    <li><b>Raffaella Moreira</b>: <span data-t="r3">saídas de acordo com cada comunidade</span></li>
+    <li><b>Lais Sarlo</b>: <span data-t="r4">design e plataforma acessível</span></li>
+    <li><b>Charlie Hackforth</b>: <span data-t="r5">diálogo com dados ecológicos</span></li>
+    <li><b>Katie Lois</b>: <span data-t="r6">métodos de validação</span></li></ul></div>
+  <div><h3 data-t="a4">A história é de quem conta</h3>
+    <p data-t="a4t">Seguimos os princípios CARE de dados indígenas. O site não guarda histórias nem imagens em servidor. A gravação fica só neste aparelho até vocês apagarem.</p>
+    <h3 data-t="a5" style="margin-top:14px">Limites da IA</h3>
+    <p data-t="a5t">Modelos de imagem erram detalhes e repetem estereótipos. Por isso as cenas passam por revisão antes do desenho, e cada quadro pode ser refeito.</p></div>
 </div></section>
-<footer class="band" style="padding-block:18px"><div class="wrap" id="foot">Workshop Amazônia 2026 · LIIS/UFPA</div></footer>
+<footer class="band" style="padding-block:18px"><div class="wrap" data-t="foot">Workshop Integrating Innovative and Ancestral Technologies for Sociobiodiversity Monitoring in Amazonia · Alter do Chão, 8 a 11 de dezembro de 2026 · Grupo Cajú · LIIS/UFPA</div></footer>
 
 <script>
 {
-const T={pt:{logo:"sua logo",h1:"Conte uma história. Ela vira tirinha.",lead:"Fale ou escreva a história do seu jeito. A IA divide em quadros, você revisa o texto e só então ela desenha. A tirinha é sua: nada fica guardado neste site.",s1:"Contar",s2:"Revisar quadros",s3:"Desenhar",s4:"Baixar",t1:"1. Conte a história",ph:"Era uma vez...",mic:"Falar",micOn:"Parar",sl:"Língua da fala",ex:"Usar exemplo",who:"Quem conta (opcional)",nq:"Quadros",st:"Estilo",st1:"Cores chapadas",st2:"Gravura em preto e branco",st3:"Aquarela suave",micnote:"Para falar, use o Chrome ou o Edge. Em outro navegador, digite ou cole a transcrição.",ok:"A história é minha, ou quem contou autorizou o uso. Entendo que a IA ajuda a ilustrar e que a tirinha pode ser corrigida antes de compartilhar.",go:"Dividir em quadros",cfg:"Configurações de IA",cfgnote:"Sem chave, o site usa o Pollinations, gratuito e sem cadastro (um desenho a cada 45 segundos, então 4 quadros levam uns 3 minutos). Com uma chave do Google AI Studio, usa o Gemini. A chave fica só neste navegador.",tp:"Roteiro",tpFree:"Gratuito (Pollinations)",tpLocal:"Sem IA (divide por frases)",ip:"Imagens",ipFree:"Gratuito (Pollinations)",key:"Chave do Gemini",tm:"Modelo de texto",im:"Modelo de imagem",forget:"Apagar chave deste navegador",t2:"2. Revise os quadros",rev:"Corrija o que a IA entendeu errado. Nomes, lugares e falas devem ficar como quem contou quer.",chars:"Personagens e lugar (como devem aparecer em todos os quadros)",draw:"Desenhar os quadros",back:"Voltar ao texto",t3:"3. Sua tirinha",dl:"Baixar PNG",share:"Compartilhar",pr:"Imprimir",copy:"Copiar texto",new:"Nova história",scene:"Cena (o que se vê)",cap:"Legenda do narrador",sp:"Fala no balão (opcional)",a1:"Sobre",a1t:"Protótipo feito para o Workshop Amazônia 2026. Lideranças e pesquisadores contam histórias e a IA ajuda a transformar a fala em quadrinhos.",a2:"A história é de quem conta",a2t:"Seguimos os princípios CARE de dados indígenas: quem conta decide o que entra, revisa cada quadro e leva a tirinha. O site não guarda histórias nem imagens.",a3:"Limites da IA",a3t:"Modelos de imagem erram detalhes e repetem estereótipos. Por isso o roteiro passa por revisão antes do desenho, e cada quadro pode ser refeito.",short:"Conte um pouco mais: pelo menos duas frases.",need:"Marque a autorização antes de continuar.",nokey:"Coloque a chave do Gemini nas configurações, ou escolha a opção gratuita.",split:"Lendo a história...",fallback:"A IA de texto não respondeu. Dividi a história por frases; revise os quadros.",drawing:"Desenhando quadro",queue:"Na fila, começa em",sec:"s",err:"Não consegui desenhar este quadro. Toque em Refazer.",redo:"Refazer",by:"Contada por",saved:"Tirinha baixada.",copied:"Texto copiado.",taint:"O navegador bloqueou a montagem do PNG. Use Imprimir e salve como PDF.",title:"Tirinha",sample:"exemplo inventado para teste",micErr:"O microfone não foi liberado. Digite a história ou libere o microfone no navegador.",credit:"Imagens geradas por IA"},
-en:{logo:"your logo",h1:"Tell a story. It becomes a comic strip.",lead:"Speak or type the story your way. The AI splits it into panels, you review the text, and only then does it draw. The strip is yours: nothing is stored on this site.",s1:"Tell",s2:"Review panels",s3:"Draw",s4:"Download",t1:"1. Tell the story",ph:"Once upon a time...",mic:"Speak",micOn:"Stop",sl:"Spoken language",ex:"Use example",who:"Storyteller (optional)",nq:"Panels",st:"Style",st1:"Flat colours",st2:"Black and white print",st3:"Soft watercolour",micnote:"To speak, use Chrome or Edge. In other browsers, type or paste the transcript.",ok:"The story is mine, or the storyteller agreed to its use. I understand the AI helps illustrate it and the strip can be corrected before sharing.",go:"Split into panels",cfg:"AI settings",cfgnote:"Without a key, the site uses Pollinations, free and with no sign-up (one drawing every 45 seconds, so 4 panels take about 3 minutes). With a Google AI Studio key, it uses Gemini. The key stays in this browser only.",tp:"Script",tpFree:"Free (Pollinations)",tpLocal:"No AI (split by sentence)",ip:"Images",ipFree:"Free (Pollinations)",key:"Gemini key",tm:"Text model",im:"Image model",forget:"Remove key from this browser",t2:"2. Review the panels",rev:"Fix anything the AI got wrong. Names, places and lines should stay the way the storyteller wants.",chars:"Characters and place (how they look in every panel)",draw:"Draw the panels",back:"Back to the text",t3:"3. Your strip",dl:"Download PNG",share:"Share",pr:"Print",copy:"Copy text",new:"New story",scene:"Scene (what we see)",cap:"Narrator caption",sp:"Speech balloon (optional)",a1:"About",a1t:"Prototype made for Workshop Amazônia 2026. Leaders and researchers tell stories and the AI helps turn speech into comics.",a2:"The story belongs to the teller",a2t:"We follow the CARE principles for Indigenous data: the teller decides what goes in, reviews every panel and keeps the strip. The site stores no stories or images.",a3:"AI limits",a3t:"Image models get details wrong and repeat stereotypes. That is why the script is reviewed before drawing, and every panel can be redone.",short:"Tell a little more: at least two sentences.",need:"Tick the consent box first.",nokey:"Add the Gemini key in the settings, or choose the free option.",split:"Reading the story...",fallback:"The text AI did not answer. I split the story by sentence; please review the panels.",drawing:"Drawing panel",queue:"Queued, starts in",sec:"s",err:"Could not draw this panel. Tap Redo.",redo:"Redo",by:"Told by",saved:"Strip downloaded.",copied:"Text copied.",taint:"The browser blocked building the PNG. Use Print and save as PDF.",title:"Comic strip",sample:"made-up example for testing",micErr:"The microphone was not allowed. Type the story or allow the microphone in the browser.",credit:"AI-generated images"}};
-const EX={pt:"Quando eu era pequena, meu avô me levava de canoa para pescar no rio antes do sol nascer. Um dia a neblina estava tão grossa que a gente não via a margem. Meu avô parou de remar e disse: escuta. Ouvimos um pássaro cantando do lado esquerdo, e ele falou que aquele pássaro mora perto da nossa praia. Seguimos o canto e chegamos em casa. Hoje, quando tem neblina, eu ainda escuto os pássaros antes de remar.",en:"When I was little, my grandfather took me fishing by canoe before sunrise. One day the fog was so thick we could not see the shore. My grandfather stopped paddling and said: listen. We heard a bird singing on the left, and he said that bird lives near our beach. We followed the song and got home. Today, when there is fog, I still listen for the birds before I paddle."};
+const T={pt:{ev:"Workshop Amazônia 2026 · Tecnologias inovadoras e ancestrais · Alter do Chão, Pará",h1:"O conhecedor conta. O jovem registra. A história fica.",lead:"O jovem grava ou escreve o relato de quem guarda o saber. A IA organiza a história em cenas, os dois revisam juntos, e só então a história vira imagem para levar, imprimir ou continuar em outros formatos.",s1:"Registrar",s2:"Revisar juntos",s3:"Gerar a história",s4:"Levar",
+t1:"1. Quem conta e quem registra",t1n:"Todos os campos são opcionais. O que for preenchido aparece na história e orienta as imagens.",holder:"Conhecedor(a): quem guarda o saber",youth:"Quem registra",people:"Povo / comunidade",rl:"Língua do relato",rlOther:"Língua indígena / outra",rlName:"Qual língua?",eixo:"Eixo do saber",eCorpo:"Corpo: ervas e preparos (raizeiro)",eMata:"Mata: território e ecologia",eEsp:"Espírito: ritual (pajé)",eOutro:"Outro",
+t2:"2. O relato",t2n:"Sem internet, grave o áudio: ele fica guardado neste aparelho até ser transcrito.",rec:"Gravar áudio",recOn:"Parar gravação",mic:"Ditar ao vivo",micOn:"Parar ditado",ex:"Usar o relato do grupo",txt:"Texto do relato (digite, cole, dite ou transcreva)",ph:"O conhecedor conta...",
+online:"Com internet",offline:"Sem internet",recAt:"Gravação de",play:"Ouvir",tr:"Transcrever",trDone:"Transcrita",trIng:"Transcrevendo...",dlA:"Baixar áudio",del:"Apagar",needKeyTr:"Para transcrever a gravação, conecte a IA grátis (Puter) ou coloque a chave do Gemini. Sem isso, ouça a gravação e digite o texto.",trOffline:"Sem internet agora. A gravação está guardada; transcreva quando a conexão voltar.",trErr:"Não consegui transcrever",tooLong:"Gravação longa demais para transcrever de uma vez (máximo 8 minutos). Grave em partes.",micDenied:"O microfone não foi liberado. Libere o microfone no navegador ou digite o relato.",noRec:"Este navegador não grava áudio. Use o Chrome, ou digite o relato.",sampleNote:"Relato apresentado pelo Grupo Cajú no workshop.",
+t3:"3. Referências culturais",t3n:"Descreva como são, do jeito do povo que conta. A IA usa só o que estiver escrito aqui ou no relato, e não inventa cocar, pintura ou ritual que ninguém descreveu.",rAmb:"Ambiente e ecologia",rArq:"Arquitetura",rVest:"Vestimentas",rAder:"Adereços",rGraf:"Grafismo corporal",rPlant:"Plantas, bichos e objetos citados",
+pAmb:"ex.: beira de igarapé, várzea, mata alta",pArq:"ex.: oca de palha, casa de madeira",pVest:"ex.: roupa do dia a dia, saia de fibra",pAder:"ex.: cocar de penas de arara usado em festa",pGraf:"ex.: jenipapo em linhas nos braços",pPlant:"ex.: cuia, folha de boldo, arraia",
+nq:"Quadros",st:"Estilo do desenho",st1:"Cores chapadas",st2:"Gravura em preto e branco",st3:"Aquarela suave",ok:"O conhecedor autorizou registrar e ilustrar este relato. Vamos revisar juntos cada cena antes de gerar as imagens.",go:"Organizar em cenas",
+cfg:"Configurações de IA",cfgnote:"Padrão: Puter, grátis com uma conta Puter (criada com um clique na primeira vez). Ele faz o roteiro, as imagens e a transcrição. Se o Puter falhar, o site usa o Pollinations, gratuito e sem cadastro, porém mais lento. Com uma chave do Google AI Studio, dá para usar o Gemini. A chave fica só neste navegador.",conn:"Conectar a IA grátis",aiOn:"IA conectada",aiOff:"IA não conectada",aiLoad:"Carregando IA...",viaFree:"O Puter não respondeu; usei o serviço gratuito reserva.",tp:"Roteiro",tpFree:"Gratuito (Pollinations)",tpLocal:"Sem IA (divide por frases)",ip:"Imagens",ipFree:"Gratuito (Pollinations)",key:"Chave do Gemini",tm:"Modelo de texto e transcrição",im:"Modelo de imagem",forget:"Apagar chave deste navegador",
+t4:"4. Revisem juntos as cenas",rev:"Corrijam o que a IA entendeu errado. Nomes, plantas, lugares e falas devem ficar como o conhecedor quer.",chars:"Personagens e lugar (como aparecem em todas as cenas)",draw:"Desenhar a história",back:"Voltar ao relato",scene:"Cena (o que se vê)",cap:"Legenda do narrador",sp:"Fala no balão (opcional)",
+t5:"5. A história",dl:"Baixar PNG",share:"Compartilhar",pr:"Imprimir",copy:"Copiar texto",new:"Novo relato",
+a1:"O problema",a1a:"Como reduzir a quebra na transmissão de saberes entre os mais velhos e os jovens indígenas?",a1b:"Como fazer o saber ancestral conversar com os dados científicos sobre a ecologia?",a2:"Como funciona",a2t:"O registro exige os dois juntos: o conhecedor conta, o jovem grava, transcreve e revisa as cenas com ele. O resultado sai como tirinha para levar, imprimir ou servir de base para jogos, material pedagógico e cenas em 3D.",a3:"Grupo Cajú",r1:"tecnologia do protótipo",r2:"histórias reais",r3:"saídas de acordo com cada comunidade",r4:"design e plataforma acessível",r5:"diálogo com dados ecológicos",r6:"métodos de validação",a4:"A história é de quem conta",a4t:"Seguimos os princípios CARE de dados indígenas. O site não guarda histórias nem imagens em servidor. A gravação fica só neste aparelho até vocês apagarem.",a5:"Limites da IA",a5t:"Modelos de imagem erram detalhes e repetem estereótipos. Por isso as cenas passam por revisão antes do desenho, e cada quadro pode ser refeito.",
+foot:"Workshop Integrating Innovative and Ancestral Technologies for Sociobiodiversity Monitoring in Amazonia · Alter do Chão, 8 a 11 de dezembro de 2026 · Grupo Cajú · LIIS/UFPA",
+short:"Conte um pouco mais: pelo menos duas frases.",need:"Marque a autorização do conhecedor antes de continuar.",nokey:"Coloque a chave do Gemini nas configurações, ou escolha a opção gratuita.",split:"Organizando o relato em cenas...",fallback:"A IA de texto não respondeu. Dividi o relato por frases; revisem as cenas.",drawing:"Desenhando quadro",queue:"Na fila, começa em",sec:"s",err:"Não consegui desenhar este quadro. Toque em Refazer.",redo:"Refazer",by:"Relato de",regBy:"registrado por",saved:"História baixada.",copied:"Texto copiado.",taint:"O navegador bloqueou a montagem do PNG. Use Imprimir e salve como PDF.",title:"Saberes em história",credit:"Imagens geradas por IA a partir das cenas revisadas"},
+en:{ev:"Workshop Amazonia 2026 · Innovative and ancestral technologies · Alter do Chão, Pará",h1:"The knowledge holder tells. The young person records. The story stays.",lead:"The young person records or writes down what the knowledge holder tells. The AI arranges the story into scenes, both review them together, and only then does the story become images to keep, print or carry into other formats.",s1:"Record",s2:"Review together",s3:"Make the story",s4:"Keep",
+t1:"1. Who tells and who records",t1n:"Every field is optional. What you fill in appears in the story and guides the images.",holder:"Knowledge holder",youth:"Recorded by",people:"People / community",rl:"Language of the account",rlOther:"Indigenous / other language",rlName:"Which language?",eixo:"Area of knowledge",eCorpo:"Body: herbs and remedies (raizeiro)",eMata:"Forest: territory and ecology",eEsp:"Spirit: ritual (pajé)",eOutro:"Other",
+t2:"2. The account",t2n:"Without internet, record audio: it stays on this device until it is transcribed.",rec:"Record audio",recOn:"Stop recording",mic:"Live dictation",micOn:"Stop dictation",ex:"Use the group's account",txt:"Text of the account (type, paste, dictate or transcribe)",ph:"The knowledge holder tells...",
+online:"Online",offline:"Offline",recAt:"Recording from",play:"Play",tr:"Transcribe",trDone:"Transcribed",trIng:"Transcribing...",dlA:"Download audio",del:"Delete",needKeyTr:"To transcribe a recording, connect the free AI (Puter) or add the Gemini key. Otherwise, play the recording and type the text.",trOffline:"No internet right now. The recording is saved; transcribe it when the connection returns.",trErr:"Could not transcribe",tooLong:"Recording too long to transcribe at once (8 minutes max). Record in parts.",micDenied:"The microphone was not allowed. Allow it in the browser or type the account.",noRec:"This browser cannot record audio. Use Chrome, or type the account.",sampleNote:"Account presented by Grupo Cajú at the workshop.",
+t3:"3. Cultural references",t3n:"Describe them the way the storyteller's people do. The AI only uses what is written here or in the account, and does not invent headdresses, body paint or rituals nobody described.",rAmb:"Environment and ecology",rArq:"Architecture",rVest:"Clothing",rAder:"Adornments",rGraf:"Body graphics",rPlant:"Plants, animals and objects mentioned",
+pAmb:"e.g. stream bank, floodplain, tall forest",pArq:"e.g. thatched oca, wooden house",pVest:"e.g. everyday clothes, fibre skirt",pAder:"e.g. macaw-feather cocar worn at festivals",pGraf:"e.g. genipap lines on the arms",pPlant:"e.g. gourd bowl, boldo leaf, stingray",
+nq:"Panels",st:"Drawing style",st1:"Flat colours",st2:"Black and white print",st3:"Soft watercolour",ok:"The knowledge holder agreed to have this account recorded and illustrated. We will review every scene together before images are made.",go:"Arrange into scenes",
+cfg:"AI settings",cfgnote:"Default: Puter, free with a Puter account (created with one click the first time). It writes the script, draws the images and transcribes audio. If Puter fails, the site falls back to Pollinations, free with no sign-up but slower. With a Google AI Studio key you can use Gemini. The key stays in this browser only.",conn:"Connect the free AI",aiOn:"AI connected",aiOff:"AI not connected",aiLoad:"Loading AI...",viaFree:"Puter did not answer; I used the free backup service.",tp:"Script",tpFree:"Free (Pollinations)",tpLocal:"No AI (split by sentence)",ip:"Images",ipFree:"Free (Pollinations)",key:"Gemini key",tm:"Text and transcription model",im:"Image model",forget:"Remove key from this browser",
+t4:"4. Review the scenes together",rev:"Fix what the AI got wrong. Names, plants, places and lines should stay the way the knowledge holder wants.",chars:"Characters and place (as they appear in every scene)",draw:"Draw the story",back:"Back to the account",scene:"Scene (what we see)",cap:"Narrator caption",sp:"Speech balloon (optional)",
+t5:"5. The story",dl:"Download PNG",share:"Share",pr:"Print",copy:"Copy text",new:"New account",
+a1:"The problem",a1a:"How can we address the breakdown in knowledge transfer between Indigenous elders and youth?",a1b:"How can ancestral knowledge enter into dialogue with scientific ecological data?",a2:"How it works",a2t:"Recording needs both of them: the knowledge holder tells, the young person records, transcribes and reviews the scenes with them. The result is a comic strip to keep, print, or use as a base for games, teaching materials and 3D scenes.",a3:"Grupo Cajú",r1:"prototype technology",r2:"real stories",r3:"outputs shaped to each community",r4:"design and accessible platform",r5:"dialogue with ecological data",r6:"validation methods",a4:"The story belongs to the teller",a4t:"We follow the CARE principles for Indigenous data. The site stores no stories or images on a server. Recordings stay on this device until you delete them.",a5:"AI limits",a5t:"Image models get details wrong and repeat stereotypes. That is why scenes are reviewed before drawing, and every panel can be redone.",
+foot:"Workshop Integrating Innovative and Ancestral Technologies for Sociobiodiversity Monitoring in Amazonia · Alter do Chão, 8–11 December 2026 · Grupo Cajú · LIIS/UFPA",
+short:"Tell a little more: at least two sentences.",need:"Tick the knowledge holder's consent first.",nokey:"Add the Gemini key in the settings, or choose the free option.",split:"Arranging the account into scenes...",fallback:"The text AI did not answer. I split the account by sentence; please review the scenes.",drawing:"Drawing panel",queue:"Queued, starts in",sec:"s",err:"Could not draw this panel. Tap Redo.",redo:"Redo",by:"Account by",regBy:"recorded by",saved:"Story downloaded.",copied:"Text copied.",taint:"The browser blocked building the PNG. Use Print and save as PDF.",title:"Knowledge in a story",credit:"AI-generated images from the reviewed scenes"}};
+const SAMPLE={pt:"Na comunidade, quem guarda e transmite esse saber não é chamado só de ancião, mas de conhecedor. O título não vem só da idade, mas do domínio prático e espiritual sobre o que acontece no território. Quando surge um imprevisto, uma picada de cobra, arraia ou aranha, ou um mal-estar, é a ele que os jovens recorrem. Os caminhos do saber se dividem e se complementam. O raizeiro atua no domínio das ervas, plantas e preparos medicinais, como no cuidado com o estômago. O pajé atua na dimensão espiritual e ritual, inclusive incinerando substâncias para agir sobre o ferimento.",
+en:"In the community, the person who keeps and passes on this knowledge is not called just an elder, but a knowledge holder. The title does not come from age alone, but from practical and spiritual command over what happens in the territory. When something unexpected happens, a snake, stingray or spider bite, or feeling unwell, the young people turn to them. The paths of knowledge divide and complement each other. The raizeiro works with herbs, plants and medicinal preparations, such as caring for the stomach. The pajé works in the spiritual and ritual dimension, including burning substances to act on the wound."};
 const $=id=>document.getElementById(id);
-let pngCache=null,L='pt',script=null,imgs=[],blobs=[],seed=Math.floor(Math.random()*1e6),lastFree=0,rec=null,listening=false,drawRun=0;
+let pngCache=null,L='pt',script=null,imgs=[],seed=Math.floor(Math.random()*1e6),lastFree=0,drawRun=0;
 const t=k=>T[L][k]||k;
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function put(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
@@ -176,104 +273,181 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* idioma */
 function lang(l){L=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';$('lPT').setAttribute('aria-pressed',l==='pt');$('lEN').setAttribute('aria-pressed',l==='en');
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('story').placeholder=t('ph');$('grp').placeholder=l==='pt'?'Nome do grupo':'Group name';
-  $('mic').textContent=listening?t('micOn'):t('mic');put('tir-lang',l);if(script)renderQs();document.querySelectorAll('.redo').forEach(b=>b.textContent=t('redo'));if(!get('tir-sl'))$('sl').value=l==='pt'?'pt-BR':'en-GB';}
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));$('story').placeholder=t('ph');
+  $('mic').textContent=listening?t('micOn'):t('mic');$('recBtn').textContent=recording?t('recOn'):t('rec');netUi();renderRecs();put('caju-lang',l);if(script){renderQs();fillHead()}
+  document.querySelectorAll('.redo').forEach(b=>b.textContent=t('redo'));if(typeof aiUi==='function'&&puterP)aiUi()}
 $('lPT').onclick=()=>lang('pt');$('lEN').onclick=()=>lang('en');
-
-/* grupo e logo */
-$('grp').value=get('tir-grp')||'';$('grp').oninput=()=>{put('tir-grp',$('grp').value);pngCache=null;if(script)fillHead()};
-function showLogo(u){const old=$('logoBox').querySelector('img,span');const n=new Image();n.src=u;n.alt='';old.replaceWith(n)}
-const lg=get('tir-logo');if(lg&&lg.startsWith('data:image/'))showLogo(lg);
-$('logoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=200;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);const u=c.toDataURL('image/png');put('tir-logo',u);showLogo(u);if(script)fillHead()};im.src=r.result};r.readAsDataURL(f)};
+$('rl').onchange=()=>{$('rlOtherWrap').classList.toggle('hidden',$('rl').value!=='other');$('mic').disabled=$('rl').value==='other'};
 
 /* configurações */
-const cfg=['tp','ip','key','tm','im'];cfg.forEach(k=>{const v=get('tir-'+k);if(v)$(k).value=v;$(k).onchange=()=>put('tir-'+k,$(k).value)});
-$('forget').onclick=()=>{$('key').value='';put('tir-key',null);if($('tp').value==='gemini'){$('tp').value='free';put('tir-tp','free')}if($('ip').value==='gemini'){$('ip').value='free';put('tir-ip','free')}};
-$('ex').onclick=()=>{$('story').value=EX[L];$('m1').textContent='('+t('sample')+')'};
+['tp','ip','key','tm','im'].forEach(k=>{const v=get('caju-'+k);if(v)$(k).value=v;$(k).onchange=()=>put('caju-'+k,$(k).value)});
+$('forget').onclick=()=>{$('key').value='';put('caju-key',null);if($('tp').value==='gemini'){$('tp').value='free';put('caju-tp','free')}if($('ip').value==='gemini'){$('ip').value='free';put('caju-ip','free')}};
+$('ex').onclick=()=>{$('story').value=SAMPLE[L];const c=document.querySelector('input[name=eixo][value=corpo]');if(c)c.checked=true;if(!$('rPlant').value)$('rPlant').value=L==='pt'?'cobra, arraia, aranha, ervas medicinais':'snake, stingray, spider, medicinal herbs';$('mRec').textContent=t('sampleNote')};
 
-/* voz */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SR){$('mic').classList.remove('hidden');$('slWrap').classList.remove('hidden');$('micNote').classList.add('hidden');const sv=get('tir-sl');if(sv)$('sl').value=sv;$('sl').onchange=()=>put('tir-sl',$('sl').value)}
-function micUi(on){listening=on;$('mic').setAttribute('aria-pressed',on);$('mic').textContent=on?t('micOn'):t('mic');if(!on)$('live').textContent=''}
+/* rede */
+function netUi(){const on=navigator.onLine;$('net').textContent=on?t('online'):t('offline');$('net').classList.toggle('off',!on)}
+addEventListener('online',netUi);addEventListener('offline',netUi);
+
+/* ditado ao vivo */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
 const isAndroid=/Android/i.test(navigator.userAgent);
-function startRec(){rec=new SR();rec.lang=$('sl').value;rec.continuous=!isAndroid;rec.interimResults=true;rec._keep=true;
+if(SR)$('mic').classList.remove('hidden');
+function micUi(on){listening=on;$('mic').setAttribute('aria-pressed',on);$('mic').textContent=on?t('micOn'):t('mic');if(!on)$('live').textContent=''}
+function startRec(){rec=new SR();rec.lang=$('rl').value==='other'?'pt-BR':$('rl').value;rec.continuous=!isAndroid;rec.interimResults=true;rec._keep=true;
   const base=$('story').value.trim();
   rec.onresult=e=>{const fins=[];let tmp='';for(let i=0;i<e.results.length;i++){const r=e.results[i],x=r[0].transcript.trim();if(r.isFinal){if(x)fins.push(x)}else tmp+=' '+x}
-    if(fins.length){const fin=isAndroid?fins[fins.length-1]:fins.join(' ');$('story').value=(base+' '+fin).trim();pngCache=null}$('live').textContent=tmp.trim()};
-  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')$('m1').textContent=t('micErr');if(e.error!=='no-speech')rec._keep=false};
+    if(fins.length){const fin=isAndroid?fins[fins.length-1]:fins.join(' ');$('story').value=(base+' '+fin).trim()}$('live').textContent=tmp.trim()};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')$('mRec').textContent=t('micDenied');if(e.error!=='no-speech')rec._keep=false};
   rec.onend=()=>{if(listening&&rec&&rec._keep){try{startRec();return}catch(x){}}micUi(false)};
   rec.start()}
-$('mic').onclick=()=>{if(!SR)return;if(listening){if(rec){rec._keep=false;rec.stop()}return}
+$('mic').onclick=()=>{if(!SR)return;if(listening){if(rec){rec._keep=false;rec.stop()}return}if(recording)stopRecording();
   try{startRec();micUi(true)}catch(x){micUi(false)}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&listening&&rec){rec._keep=false;rec.stop()}});
 
+/* gravação offline (IndexedDB só para gravações pendentes) */
+let dbP=null;const memRecs=[];
+function db(){if(dbP)return dbP;dbP=new Promise(res=>{try{const r=indexedDB.open('caju-relatos',1);r.onupgradeneeded=()=>r.result.createObjectStore('gravacoes',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});return dbP}
+async function store(mode,val){const d=await db();if(!d){if(mode==='put'){const i=memRecs.findIndex(x=>x.id===val.id);i<0?memRecs.push(val):memRecs[i]=val}else if(mode==='del'){const i=memRecs.findIndex(x=>x.id===val);if(i>=0)memRecs.splice(i,1)}else return memRecs.slice();return}
+  return new Promise(res=>{const tx=d.transaction('gravacoes',mode==='all'?'readonly':'readwrite');const s=tx.objectStore('gravacoes');const q=mode==='put'?s.put(val):mode==='del'?s.delete(val):s.getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>res(mode==='all'?[]:null)})}
+let mr=null,chunks=[],recording=false,recT0=0,timerI=null;
+function fmt(s){s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+async function startRecording(){if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$('mRec').textContent=t('noRec');return}
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){$('mRec').textContent=t('micDenied');return}
+  if(listening&&rec){rec._keep=false;rec.stop()}
+  chunks=[];mr=new MediaRecorder(stream);mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=async()=>{stream.getTracks().forEach(x=>x.stop());clearInterval(timerI);$('timer').textContent='';const mime=(mr.mimeType||chunks[0]?.type||'audio/webm');
+    const blob=new Blob(chunks,{type:mime});if(!blob.size)return;const item={id:Date.now(),created:new Date().toISOString(),blob,mime,dur:(Date.now()-recT0)/1000,holder:$('holder').value.trim(),lang:$('rl').value==='other'?($('rlName').value.trim()||'língua indígena'):$('rl').value,text:''};
+    await store('put',item);renderRecs()};
+  mr.start(1000);recording=true;recT0=Date.now();$('recBtn').setAttribute('aria-pressed','true');$('recBtn').textContent=t('recOn');
+  timerI=setInterval(()=>{$('timer').textContent='● '+fmt((Date.now()-recT0)/1000)},500);$('mRec').textContent=''}
+function stopRecording(){if(mr&&mr.state!=='inactive')mr.stop();recording=false;$('recBtn').setAttribute('aria-pressed','false');$('recBtn').textContent=t('rec')}
+$('recBtn').onclick=()=>recording?stopRecording():startRecording();
+const urls=new Map();
+async function renderRecs(){const list=(await store('all'))||[];const ul=$('recs');ul.textContent='';list.sort((a,b)=>b.id-a.id).forEach(it=>{
+  const li=document.createElement('li');const head=document.createElement('div');head.className='note';
+  head.textContent=`${t('recAt')} ${new Date(it.created).toLocaleString(L==='pt'?'pt-BR':'en-GB',{dateStyle:'short',timeStyle:'short'})} · ${fmt(it.dur)}${it.holder?' · '+it.holder:''}${it.text?' · '+t('trDone'):''}`;
+  if(!urls.has(it.id))urls.set(it.id,URL.createObjectURL(it.blob));const au=document.createElement('audio');au.controls=true;au.preload='none';au.src=urls.get(it.id);
+  const acts=document.createElement('div');acts.className='acts';
+  const bT=document.createElement('button');bT.textContent=t('tr');bT.onclick=()=>transcribe(it,bT);
+  const bD=document.createElement('button');bD.textContent=t('dlA');bD.onclick=()=>{const a=document.createElement('a');a.href=urls.get(it.id);a.download=`relato-${new Date(it.created).toISOString().slice(0,16).replace(/[:T]/g,'-')}.${/mp4|aac/.test(it.mime)?'m4a':/ogg/.test(it.mime)?'ogg':'webm'}`;document.body.appendChild(a);a.click();a.remove()};
+  const bX=document.createElement('button');bX.textContent=t('del');bX.onclick=async()=>{await store('del',it.id);URL.revokeObjectURL(urls.get(it.id));urls.delete(it.id);renderRecs()};
+  acts.append(bT,bD,bX);li.append(head,au,acts);ul.appendChild(li)})}
+async function toWav(blob){const ac=new(window.AudioContext||window.webkitAudioContext)();const buf=await ac.decodeAudioData(await blob.arrayBuffer());try{ac.close()}catch(e){}
+  const rate=16000,len=Math.ceil(buf.duration*rate),off=new OfflineAudioContext(1,len,rate),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start();
+  const d=(await off.startRendering()).getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length*2)),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
+  for(let i=0;i<d.length;i++){const s=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,s<0?s*0x8000:s*0x7FFF,true)}return new Blob([v],{type:'audio/wav'})}
+function b64(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)})}
+async function transcribe(it,btn){if(!navigator.onLine){$('mRec').textContent=t('trOffline');return}
+  const hasKey=!!$('key').value.trim(),viaPuter=usesPuter();
+  if(!viaPuter&&!hasKey){$('mRec').textContent=t('needKeyTr');document.querySelector('details.cfg').open=true;return}
+  btn.disabled=true;btn.textContent=t('trIng');
+  if(viaPuter){try{const pu=await loadPuter();const ext=/mp4|aac/.test(it.mime)?'m4a':/ogg/.test(it.mime)?'ogg':/wav/.test(it.mime)?'wav':'webm';
+      const r=await pu.ai.speech2txt(new File([it.blob],'relato.'+ext,{type:it.mime.split(';')[0]}));const txt=String(r?.text??r??'').trim();if(!txt)throw new Error('vazio');
+      $('story').value=($('story').value.trim()+'\n\n'+txt).trim();it.text=txt;await store('put',it);renderRecs();$('mRec').textContent='';return}
+    catch(e){if(!hasKey){$('mRec').textContent=t('trErr')+': '+(e?.message||e?.error?.message||'');btn.disabled=false;btn.textContent=t('tr');return}}}
+  if(it.dur>480){$('mRec').textContent=t('tooLong');btn.disabled=false;btn.textContent=t('tr');return}
+  try{let audio,mime;try{audio=await toWav(it.blob);mime='audio/wav'}catch(e){audio=it.blob;mime=it.mime.split(';')[0]}
+    const j=await gemini($('tm').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{inlineData:{mimeType:mime,data:await b64(audio)}},{text:`Transcreva fielmente a fala deste áudio. Língua esperada: ${it.lang}. Mantenha as palavras de quem fala, inclusive nomes e termos em língua indígena (escreva como soam). Não resuma, não traduza e não comente. Devolva só o texto transcrito.`}]}]});
+    const txt=(j.candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('').trim();if(!txt)throw new Error('vazio');
+    $('story').value=($('story').value.trim()+'\n\n'+txt).trim();it.text=txt;await store('put',it);renderRecs();$('mRec').textContent=''}
+  catch(e){$('mRec').textContent=t('trErr')+': '+(e.message||'');btn.disabled=false;btn.textContent=t('tr')}}
+
+/* Puter */
+let puterP=null;
+function loadPuter(){if(window.puter)return Promise.resolve(window.puter);if(puterP)return puterP;
+  puterP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://js.puter.com/v2/';s.async=true;s.onload=()=>window.puter?ok(window.puter):no(new Error('puter'));s.onerror=()=>{puterP=null;no(new Error('puter offline'))};document.head.appendChild(s)});return puterP}
+function usesPuter(){return $('tp').value==='puter'||$('ip').value==='puter'}
+async function aiUi(){const st=$('aiSt');if(!usesPuter()){st.classList.add('hidden');$('conn').classList.add('hidden');return}
+  st.classList.remove('hidden');st.textContent=t('aiLoad');try{const p=await loadPuter();const on=p.auth.isSignedIn();st.textContent=on?t('aiOn'):t('aiOff');st.classList.toggle('off',!on);$('conn').classList.toggle('hidden',on)}catch(e){st.textContent=t('aiOff');st.classList.add('off');$('conn').classList.add('hidden')}}
+$('conn').onclick=async()=>{try{const p=await loadPuter();await p.auth.signIn()}catch(e){}aiUi()};
+['tp','ip'].forEach(k=>$(k).addEventListener('change',aiUi));
+function puterText(r){if(r==null)return'';if(typeof r==='string')return r;const c=r.message?.content??r.text??r.content;if(typeof c==='string')return c;if(Array.isArray(c))return c.map(x=>typeof x==='string'?x:(x.text||'')).join('');return String(r)}
+
 /* IA */
-const RULES=`Respect rules: the storyteller owns this story. Keep their names, places and words. Do not add cultural details (clothing, body paint, headdresses, rituals, beliefs) that the story does not state. Show Indigenous and traditional people as real, specific, contemporary people, never as a stereotype, mascot or exotic figure. No violence beyond what the story states, no nudity.`;
+const RULES=`Respect rules: the knowledge holder owns this account. Keep names, places, plants, animals and words as told. Use cultural elements (clothing, adornments such as a cocar/headdress, body graphics, architecture such as an oca or maloca, rituals) ONLY as they appear in the cultural references or in the account itself, and depict them faithfully; never add generic "Indian costume" elements that were not described. Show people as real, specific, contemporary people of the named community. Show illness, bites and treatment with care, without graphic wounds. No sexualised content.`;
+function eixoTxt(){const v=document.querySelector('input[name=eixo]:checked')?.value;return{corpo:'body: herbs and medicinal preparations (raizeiro)',mata:'forest: territory and ecology',espirito:'spirit: ritual (pajé)'}[v]||''}
+function refs(){return[['environment and ecology','rAmb'],['architecture','rArq'],['clothing','rVest'],['adornments','rAder'],['body graphics','rGraf'],['plants, animals and objects','rPlant']].map(([k,id])=>[k,$(id).value.trim()]).filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('; ')}
+function context(){const c=[];const h=$('holder').value.trim(),y=$('youth').value.trim(),p=$('people').value.trim();
+  if(h)c.push('Knowledge holder: '+h);if(y)c.push('Recorded by (young person): '+y);if(p)c.push('People/community: '+p);const e=eixoTxt();if(e)c.push('Area of knowledge: '+e);const r=refs();if(r)c.push('Cultural references described by the community: '+r);return c.join('\n')}
 function pickJSON(s){s=String(s||'').replace(/```json|```/g,'');const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)throw new Error('json');return JSON.parse(s.slice(a,b+1))}
-async function gemini(model,body){const k=$('key').value.trim();if(!k)throw new Error('nokey');const c=new AbortController(),to=setTimeout(()=>c.abort(),90000);
+async function gemini(model,body){const k=$('key').value.trim();if(!k)throw new Error('nokey');const c=new AbortController(),to=setTimeout(()=>c.abort(),120000);
   try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(k)}`,{method:'POST',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));return j}finally{clearTimeout(to)}}
 async function askText(prompt){const p=$('tp').value;
+  if(p==='puter'){try{const pu=await loadPuter();const r=await pu.ai.chat(prompt);const txt=puterText(r);if(!txt.trim())throw new Error('vazio');return txt}
+    catch(e){askText.fell=true;return askFree(prompt)}}
   if(p==='gemini'){const j=await gemini($('tm').value.trim()||'gemini-2.5-flash',{contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json'}});return(j.candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('')}
-  if(p==='free'){const c=new AbortController();const to=setTimeout(()=>c.abort(),60000);
-    try{const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify({model:'openai',messages:[{role:'user',content:prompt}],seed})});
-      if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return j.choices?.[0]?.message?.content||''}finally{clearTimeout(to)}}
+  if(p==='free')return askFree(prompt);
   throw new Error('local')}
+async function askFree(prompt){const c=new AbortController();const to=setTimeout(()=>c.abort(),60000);
+  try{const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify({model:'openai',messages:[{role:'user',content:prompt}],seed})});
+    if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();return j.choices?.[0]?.message?.content||''}finally{clearTimeout(to)}}
 function localSplit(story,n){let ss=(story.replace(/\s+/g,' ').match(/[^.!?]+[.!?]*/g)||[]).map(x=>x.trim()).filter(Boolean);
   if(ss.length<n){const ws=story.trim().split(/\s+/).filter(Boolean),k=Math.min(n,ws.length);ss=Array.from({length:k},(_,i)=>ws.slice(Math.floor(i*ws.length/k),Math.floor((i+1)*ws.length/k)).join(' '))}
   n=Math.min(n,ss.length);const out=[];
   for(let i=0;i<n;i++){const part=ss.slice(Math.floor(i*ss.length/n),Math.floor((i+1)*ss.length/n)).join(' ');
     out.push({scene:part,caption:part.length>150?part.slice(0,147).replace(/\s\S*$/,'')+'...':part,speech:'',speaker:''})}
-  return{title:'',characters:'',panels:out}}
+  return{title:'',characters:refs(),panels:out}}
 
 $('go').onclick=async()=>{const s=$('story').value.trim();if(s.split(/[.!?]/).filter(x=>x.trim()).length<2&&s.split(/\s+/).filter(Boolean).length<8){$('m1').textContent=t('short');return}
   if(!$('ok').checked){$('m1').textContent=t('need');return}
   if(($('tp').value==='gemini'||$('ip').value==='gemini')&&!$('key').value.trim()){$('m1').textContent=t('nokey');document.querySelector('details.cfg').open=true;return}
-  if(listening&&rec){rec._keep=false;rec.stop()}
+  if(listening&&rec){rec._keep=false;rec.stop()}if(recording)stopRecording();
   drawRun++;$('draw').disabled=false;$('p3').classList.add('hidden');
   const n=+$('nq').value;$('go').disabled=true;$('m1').textContent=t('split');const out=L==='pt'?'Brazilian Portuguese':'English';let r=null,fell=false,errMsg='';
-  try{const txt=await askText(`You turn an oral story into a ${n}-panel comic strip script.\n${RULES}\nWrite captions and speech in ${out}, short (max 18 words each), close to the teller's own words. Speech is optional; use "" when nobody speaks. "scene" is a visual description in English for an illustrator (who, where, action, time of day, camera distance), with no text or letters in the image.\nReturn only JSON: {"title":string,"characters":string (English: each character's age, build, hair, clothes as the story implies, plus the place),"panels":[{"scene":string,"caption":string,"speech":string,"speaker":string}]} with exactly ${n} panels.\n\nStory:\n"""${s}"""`);
+  askText.fell=false;
+  try{const txt=await askText(`You turn an oral account told by an Indigenous knowledge holder into a ${n}-panel illustrated story script.\n${RULES}\nContext given by the people recording it:\n${context()||'(none)'}\n\nWrite captions and speech in ${out}, short (max 20 words each), close to the teller's own words. Speech is optional; use "" when nobody speaks. "scene" is a visual description in English for an illustrator (who, where, action, time of day, camera distance), with no text or letters in the image.\nReturn only JSON: {"title":string (in ${out}),"characters":string (English: each person's age, build, hair and clothes, and the place, using the cultural references exactly as described and nothing else),"panels":[{"scene":string,"caption":string,"speech":string,"speaker":string}]} with exactly ${n} panels.\n\nAccount:\n"""${s}"""`);
     r=pickJSON(txt);if(!Array.isArray(r.panels)||!r.panels.length)throw new Error('json')}
   catch(e){errMsg=$('tp').value==='gemini'?String(e.message||''):'';r=localSplit(s,n);fell=$('tp').value!=='local'}
   script={title:String(r.title||''),characters:String(r.characters||''),panels:r.panels.slice(0,n).map(p=>({scene:String(p.scene||''),caption:String(p.caption||''),speech:String(p.speech||''),speaker:String(p.speaker||'')}))};
-  seed=Math.floor(Math.random()*1e6);$('chars').value=script.characters;renderQs();$('p2').classList.remove('hidden');$('m1').textContent='';$('m2').textContent=fell?t('fallback')+(errMsg?' ('+errMsg+')':''):'';
+  seed=Math.floor(Math.random()*1e6);$('chars').value=script.characters;renderQs();$('p2').classList.remove('hidden');$('m1').textContent='';$('m2').textContent=fell?t('fallback')+(errMsg?' ('+errMsg+')':''):(askText.fell?t('viaFree'):'');
   $('go').disabled=false;$('p2').scrollIntoView({behavior:'smooth'})};
 
 function renderQs(){const q=$('qs');q.textContent='';script.panels.forEach((p,i)=>{const d=document.createElement('div');d.className='q';
   d.innerHTML=`<b>${i+1}</b><div><label>${t('scene')}<textarea data-k="scene"></textarea></label><label>${t('cap')}<input data-k="caption"></label><label>${t('sp')}<input data-k="speech"></label></div>`;
   d.querySelectorAll('[data-k]').forEach(el=>{el.value=p[el.dataset.k];el.oninput=()=>{p[el.dataset.k]=el.value;syncText(i)};el.onchange=()=>{if(imgs.length&&!imgs.some(x=>!x))ready()}});q.appendChild(d)})}
-$('back').onclick=()=>$('p1').scrollIntoView({behavior:'smooth'});
+$('back').onclick=()=>$('p1b').scrollIntoView({behavior:'smooth'});
 $('chars').oninput=()=>{if(script)script.characters=$('chars').value};
 
 /* desenho */
-const STY={flat:'comic strip panel, bold flat colours, thick black outlines, simple clean shapes, warm Amazon palette of river teal, forest green, red and sunset yellow',wood:'comic strip panel, black and white woodcut print, thick black shapes, white carved lines, high contrast',soft:'comic strip panel, soft watercolour illustration, light ink outlines, gentle river and forest colours'};
-function imgPrompt(p){const ch=script.characters?' Characters: '+script.characters.slice(0,350)+'.':'';return `${p.scene}.${ch} ${STY[$('sty').value]}. Amazon rainforest and river setting. People shown respectfully, as real everyday people. No text, no letters, no speech bubbles.`.slice(0,1000)}
+const STY={flat:'illustrated story panel, bold flat colours, thick black outlines, simple clean shapes, warm Amazon palette of river teal, forest green, cashew red and sunset yellow',wood:'illustrated story panel, black and white woodcut print, thick black shapes, white carved lines, high contrast',soft:'illustrated story panel, soft watercolour illustration, light ink outlines, gentle river and forest colours'};
+function imgPrompt(p){const ch=script.characters?' Characters and place: '+script.characters.slice(0,420)+'.':'';const pe=$('people').value.trim();
+  return `${p.scene}.${ch}${pe?' People of the '+pe+' community.':''} ${STY[$('sty').value]}. Brazilian Amazon. People shown respectfully, as real people, only with the cultural elements described. No text, no letters, no speech bubbles.`.slice(0,1100)}
 const FREE_GAP=47000;
 async function waitFor(ms,onWait){for(let w=ms;w>0;w-=1000){onWait(Math.ceil(w/1000));await sleep(Math.min(1000,w))}}
 async function freeImage(prompt,onWait,sd){const url=`https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=800&height=600&seed=${sd}&nologo=true&model=flux`;
-  for(let att=0;att<4;att++){await waitFor(FREE_GAP-(Date.now()-lastFree),onWait);lastFree=Date.now();
+  for(let att=0;att<4;att++){await waitFor(FREE_GAP-(Date.now()-lastFree),onWait);onWait(0);lastFree=Date.now();
     const c=new AbortController();const to=setTimeout(()=>c.abort(),150000);
     try{const r=await fetch(url,{signal:c.signal});const b=await r.blob();lastFree=Date.now();
       if(r.ok&&b.type.startsWith('image/'))return b;
       if(r.status===402||r.status===429){let sec=45;try{const m=(await b.text()).match(/after\s+(\d+)\s*s/i);if(m)sec=+m[1]}catch(e){}lastFree=Date.now()-FREE_GAP+(sec+2)*1000;continue}
       throw new Error('HTTP '+r.status)}finally{clearTimeout(to)}}
   throw new Error('limit')}
+async function puterImage(prompt){const pu=await loadPuter();const im=await pu.ai.txt2img(prompt,{quality:'low',aspect_ratio:'4:3'});const src=im?.src||String(im||'');if(!src)throw new Error('noimg');
+  try{const r=await fetch(src);const b=await r.blob();if(b.type.startsWith('image/'))return b}catch(e){}
+  return src}
 async function gemImage(prompt){const j=await gemini($('im').value.trim()||'gemini-2.5-flash-image',{contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:['IMAGE'],imageConfig:{aspectRatio:'4:3'}}});
   const part=(j.candidates?.[0]?.content?.parts||[]).find(x=>x.inlineData||x.inline_data);if(!part)throw new Error('noimg');const d=part.inlineData||part.inline_data;
   const bin=atob(d.data);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:d.mimeType||d.mime_type||'image/png'})}
 async function drawOne(i,run,sd=seed+i){const p=script.panels[i],box=$('grid').children[i];if(!box)return;box.querySelector('img')?.remove();box.querySelector('.redo')?.remove();box.querySelector('.wait')?.remove();
   const w=document.createElement('div');w.className='wait run';w.textContent=t('drawing')+' '+(i+1)+'/'+script.panels.length;box.appendChild(w);imgs[i]=null;ready();
   try{const prompt=imgPrompt(p);let b=null;
-    for(let tries=0;tries<2&&!b;tries++){try{b=$('ip').value==='gemini'?await gemImage(prompt):await freeImage(prompt,q=>{w.classList.remove('run');w.textContent=t('queue')+' '+q+t('sec')},sd+tries);w.classList.add('run');w.textContent=t('drawing')+' '+(i+1)+'/'+script.panels.length}catch(e){if(tries||$('ip').value==='gemini')throw e}}
-    if(run!==drawRun)return;blobs[i]=b;const u=URL.createObjectURL(b);const im=new Image();im.alt=p.scene;await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u});imgs[i]=im;box.prepend(im);w.remove()}
+    const onQ=q=>{if(q>0){w.classList.remove('run');w.textContent=t('queue')+' '+q+t('sec')}else{w.classList.add('run');w.textContent=t('drawing')+' '+(i+1)+'/'+script.panels.length}};
+    const ip=$('ip').value;
+    if(ip==='puter'){try{b=await puterImage(prompt)}catch(e){if(run!==drawRun)return;$('m3').textContent=t('viaFree')}}
+    if(!b&&ip==='gemini')b=await gemImage(prompt);
+    for(let tries=0;tries<2&&!b;tries++){try{b=await freeImage(prompt,onQ,sd+tries)}catch(e){if(tries)throw e}}
+    if(run!==drawRun)return;const im=new Image();im.alt=p.scene;const u=typeof b==='string'?b:URL.createObjectURL(b);if(typeof b==='string')im.crossOrigin='anonymous';
+    try{await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u})}catch(e){if(typeof b!=='string')throw e;im.removeAttribute('crossorigin');await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=u+(u.includes('?')?'&':'?')+'r=1'})}
+    imgs[i]=im;box.prepend(im);w.remove()}
   catch(e){if(run!==drawRun)return;w.classList.remove('run');w.textContent=t('err')}
   const b=document.createElement('button');b.className='redo';b.textContent=t('redo');b.onclick=()=>drawOne(i,drawRun,Math.floor(Math.random()*1e6)).then(ready);box.appendChild(b);ready()}
 function ready(){const off=!imgs.length||imgs.some(x=>!x);$('dl').disabled=off;$('share').disabled=off;pngCache=null;if(!off)render().then(b=>{pngCache=b}).catch(()=>{})}
-function fillHead(){const s=$('sT');s.textContent='';const lgi=get('tir-logo');if(lgi&&lgi.startsWith('data:image/')){const i=new Image();i.src=lgi;i.alt='';s.appendChild(i)}
-  s.appendChild(document.createTextNode($('grp').value||script.title||t('title')));const who=$('who').value.trim();$('sW').textContent=who?t('by')+' '+who:'';
-  $('cred').textContent=[script.title,'Workshop Amazônia 2026',t('credit')].filter(Boolean).join(' · ')}
+function byline(){const h=$('holder').value.trim(),y=$('youth').value.trim(),p=$('people').value.trim();const a=[];if(h)a.push(t('by')+' '+h+(p?' ('+p+')':''));else if(p)a.push(p);if(y)a.push(t('regBy')+' '+y);return a.join(' · ')}
+function fillHead(){if(!script)return;$('sT').textContent=script.title||t('title');$('sW').textContent=byline();$('cred').textContent=['Grupo Cajú','Workshop Amazônia 2026',t('credit')].join(' · ')}
 function syncText(i){pngCache=null;const f=$('grid').children[i];if(!f)return;f.querySelector('.cap').textContent=script.panels[i].caption;f.querySelector('.bal').textContent=script.panels[i].speech}
-$('draw').onclick=async()=>{if(!script)return;const run=++drawRun;$('draw').disabled=true;imgs=new Array(script.panels.length).fill(null);blobs=[];
+$('draw').onclick=async()=>{if(!script)return;const run=++drawRun;$('draw').disabled=true;imgs=new Array(script.panels.length).fill(null);
   const g=$('grid');g.textContent='';const n=script.panels.length;g.style.setProperty('--c',n===4?2:n===6?3:n);
   script.panels.forEach(()=>{const f=document.createElement('div');f.className='f';const c=document.createElement('div');c.className='cap';const b=document.createElement('div');b.className='bal';f.append(c,b);g.appendChild(f)});
   script.panels.forEach((_,i)=>syncText(i));fillHead();$('m3').textContent='';
@@ -281,27 +455,31 @@ $('draw').onclick=async()=>{if(!script)return;const run=++drawRun;$('draw').disa
   for(let i=0;i<n;i++){if(run!==drawRun)break;await drawOne(i,run)}ready();$('draw').disabled=false};
 
 /* exportar */
+const CAJU=[['M17 27C13 41 18 58 32 60C46 58 51 41 47 27C40 22 24 22 17 27Z','#d9461f'],['M21 25C17 13 29 3 38 7C45 10 43 18 36 18C31 18 31 22 34 25Z','#7d8f4e']];
 function wrapT(x,s,max){const w=s.split(/\s+/),o=[];let l='';for(const p of w){const k=l?l+' '+p:p;if(x.measureText(k).width>max&&l){o.push(l);l=p}else l=k}if(l)o.push(l);return o}
 function tbox(x,s,X,Y,max,fill,round,fromBottom){s=String(s||'').trim();if(!s)return;x.font='700 24px "Comic Neue",sans-serif';const ls=wrapT(x,s,max-24);if(!ls.length)return;const h=ls.length*28+16,w=Math.min(max,Math.max(...ls.map(l=>x.measureText(l).width))+24);
-  const y=fromBottom?Y-h:Y,xx=fromBottom?X-w:X;x.fillStyle=fill;x.strokeStyle='#171b22';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(xx,y,w,h,round):x.rect(xx,y,w,h);x.fill();x.stroke();x.fillStyle='#171b22';ls.forEach((l,i)=>x.fillText(l,xx+12,y+30+i*28))}
-async function render(){const n=script.panels.length,c=n===4?2:n===6?3:n,r=Math.ceil(n/c),W=800,H=600,G=24,P=32,TOP=96,BOT=56;
+  const y=fromBottom?Y-h:Y,xx=fromBottom?X-w:X;x.fillStyle=fill;x.strokeStyle='#16201a';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(xx,y,w,h,round):x.rect(xx,y,w,h);x.fill();x.stroke();x.fillStyle='#16201a';ls.forEach((l,i)=>x.fillText(l,xx+12,y+30+i*28))}
+async function render(){const n=script.panels.length,c=n===4?2:n===6?3:n,r=Math.ceil(n/c),W=800,H=600,G=24,P=32,TOP=100,BOT=56;
   const cv=document.createElement('canvas');cv.width=P*2+c*W+(c-1)*G;cv.height=TOP+r*H+(r-1)*G+BOT+P;const x=cv.getContext('2d');
-  x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);await Promise.race([document.fonts.ready,sleep(1500)]);let lx=P;
-  const lgi=$('sT').querySelector('img');if(lgi&&lgi.complete&&lgi.naturalWidth>0){x.save();x.beginPath();x.arc(P+30,50,30,0,7);x.clip();x.drawImage(lgi,P,20,60,60);x.restore();lx=P+76}
-  x.fillStyle='#171b22';x.font='40px "Archivo Black",sans-serif';x.fillText($('sT').textContent,lx,64);x.font='600 22px Inter,sans-serif';x.textAlign='right';x.fillText($('sW').textContent,cv.width-P,62);x.textAlign='left';
+  x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);await Promise.race([document.fonts.ready,sleep(1500)]);
+  x.save();x.translate(P,18);x.scale(1,1);CAJU.forEach(([d,f])=>{x.fillStyle=f;x.fill(new Path2D(d))});x.restore();
+  x.fillStyle='#16201a';x.font='40px "Archivo Black",sans-serif';x.fillText($('sT').textContent,P+76,66);x.font='600 22px Inter,sans-serif';x.textAlign='right';x.fillText($('sW').textContent,cv.width-P,64);x.textAlign='left';
   script.panels.forEach((p,i)=>{const X=P+(i%c)*(W+G),Y=TOP+Math.floor(i/c)*(H+G);const im=imgs[i];const s=Math.max(W/im.naturalWidth,H/im.naturalHeight),sw=W/s,sh=H/s;
-    x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,X,Y,W,H);x.lineWidth=6;x.strokeStyle='#171b22';x.strokeRect(X,Y,W,H);
-    tbox(x,p.caption,X+3,Y+3,W*.75,'#fdf3d0',0,false);tbox(x,p.speech,X+W-14,Y+H-14,W*.68,'#fff',22,true)});
-  x.font='600 20px Inter,sans-serif';x.fillStyle='#5b6168';x.fillText($('cred').textContent,P,cv.height-P+4);
+    x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,X,Y,W,H);x.lineWidth=6;x.strokeStyle='#16201a';x.strokeRect(X,Y,W,H);
+    tbox(x,p.caption,X+3,Y+3,W*.75,'#fdf1d8',0,false);tbox(x,p.speech,X+W-14,Y+H-14,W*.68,'#fff',22,true)});
+  x.font='600 20px Inter,sans-serif';x.fillStyle='#566057';x.fillText($('cred').textContent,P,cv.height-P+4);
   return new Promise((ok,no)=>{try{cv.toBlob(b=>b?ok(b):no(new Error('blob')),'image/png')}catch(e){no(e)}})}
-function fname(){return(($('grp').value||'tirinha')+' '+(script.title||'')).replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-').slice(0,60)||'tirinha'}
+function fname(){return('caju '+(script.title||'historia')).replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-').slice(0,60)||'caju-historia'}
 $('dl').onclick=async()=>{$('dl').disabled=true;try{const b=pngCache||await render();const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=fname()+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);$('m3').textContent=t('saved')}catch(e){$('m3').textContent=t('taint')}finally{ready()}};
 if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]}))$('share').classList.remove('hidden');
 $('share').onclick=async()=>{try{const b=pngCache||await render();pngCache=b;await navigator.share({files:[new File([b],fname()+'.png',{type:'image/png'})],title:$('sT').textContent})}catch(e){if(e.name!=='AbortError')$('m3').textContent=t('taint')}};
 $('pr').onclick=()=>window.print();
 $('copy').onclick=()=>{if(!script)return;const s=[$('sT').textContent,$('sW').textContent,''].concat(script.panels.map((p,i)=>`${i+1}. ${p.caption}${p.speech?' | "'+p.speech+'"':''}`)).join('\n');navigator.clipboard.writeText(s).then(()=>$('m3').textContent=t('copied')).catch(()=>{})};
-$('new').onclick=()=>{drawRun++;script=null;imgs=[];blobs=[];$('story').value='';$('who').value='';$('ok').checked=false;['p2','p3'].forEach(i=>$(i).classList.add('hidden'));$('p1').scrollIntoView({behavior:'smooth'})};
-lang(get('tir-lang')==='en'?'en':'pt');
+$('new').onclick=()=>{drawRun++;script=null;imgs=[];$('story').value='';$('ok').checked=false;['p2','p3'].forEach(i=>$(i).classList.add('hidden'));$('p1').scrollIntoView({behavior:'smooth'})};
+
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+lang(get('caju-lang')==='en'?'en':'pt');
+aiUi();
 }
 </script>
 </body>
