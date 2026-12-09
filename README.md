@@ -11,12 +11,12 @@ A pessoa conta uma história falando, gravando (inclusive offline) ou digitando.
 
 O site também traz **6 histórias prontas ilustradas** (o relato do Grupo Cajú + 5 exemplos baseados em práticas amazônicas documentadas nos quatro eixos do saber, com quadro *"O que esta história ensina"*), funcionando 100% sem internet.
 
-## Duas versões para comparar a evolução
+## Versão atual e arquivo da v1
 
-- **`index.html` (v2 — Coleta de campo e saídas multimídia):** incorpora a adaptação completa do documento de campo: slogan atualizado (*"O conhecedor conta. O comunicador registra. A história fica."*), consentimento CARE + IA, 8 eixos do saber, envio de áudio do celular e áudio-descrição, **9 perguntas fotográficas da aldeia**, **8 módulos de descrição** (com pergunta falada e escrita, áudio, foto/vídeo e cadastro item a item), revisão com aprovação comunitária, **Desenho animado (`.webm` + `.srt`)**, **História contada (áudio)**, **Quadrinhos PNG**, **History board**, **Ficha PDF** e **Cena 3D WebGL**.
-- **`v1.html` (v1 — Protótipo anterior):** preservado com a logo **Ancestral IA**, as **6 histórias prontas** e a **Cena 3D em WebGL**, acessível pelo seletor `v1 | v2` no topo.
+- **`index.html` (versão atual):** incorpora a coleta de campo (9 fotos da aldeia + 8 módulos de descrição com pergunta falada e escrita, áudio, foto/vídeo e cadastro item a item), revisão com aprovação comunitária, **Desenho animado (`.webm`/`.mp4` + `.srt`)**, **História contada (áudio por cena + narração)**, **Quadrinhos PNG**, **History board**, **Ficha PDF** e **Cena 3D WebGL**.
+- **`archive/v1.html`:** versão anterior mantida apenas arquivada para histórico.
 
-Tudo fica em um arquivo por versão (`index.html` e `v1.html`). Não tem servidor, banco de dados nem build.
+Tudo fica em um arquivo: `index.html`. Não tem servidor, banco de dados nem build.
 
 ## Como abrir
 
