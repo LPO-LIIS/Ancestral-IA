@@ -347,6 +347,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:40px;d
     <button class="out" data-out="ficha"><svg viewBox="0 0 64 64"><rect x="12" y="4" width="40" height="56" fill="#fff" stroke="#16201a" stroke-width="3"/><rect x="18" y="12" width="12" height="10" fill="#2c6e45"/><rect x="34" y="12" width="12" height="10" fill="#d9461f"/><path d="M18 30h28M18 36h28M18 42h20" stroke="#16201a" stroke-width="3"/></svg><span><b data-t="o3">Ficha / Livro para imprimir (PDF)</b><span data-t="o3n">Folha A4 com fotos da aldeia, referências e cenas para imprimir ou salvar em PDF.</span></span></button>
     <button class="out" data-out="webgl"><svg viewBox="0 0 64 64"><path d="M32 6 56 19v26L32 58 8 45V19z" fill="#1f5a3a" stroke="#16201a" stroke-width="3"/><path d="M8 19l24 13 24-13M32 32v26" fill="none" stroke="#f3c766" stroke-width="3"/><circle cx="32" cy="32" r="5" fill="#d9461f"/></svg><span><b data-t="o5">Cena 3D interativa (WebGL)</b><span data-t="o5n">Palco 3D direto no navegador para girar, dar zoom e navegar pelas cenas.</span></span></button>
     <button class="out" data-out="json"><svg viewBox="0 0 64 64"><path d="M32 6 56 19v26L32 58 8 45V19z" fill="#2a9d8f" stroke="#16201a" stroke-width="3"/><path d="M8 19l24 13 24-13M32 32v26" fill="none" stroke="#16201a" stroke-width="3"/></svg><span><b data-t="o4">Dados para 3D / WebGL</b><span data-t="o4n">Arquivo JSON com cenas, fotos da aldeia, módulos e coordenadas para Three.js, Unity WebGL e Gaussian Splatting.</span></span></button>
+    <button class="out" data-out="zip"><svg viewBox="0 0 64 64"><rect x="10" y="8" width="44" height="48" rx="6" fill="#f3c766" stroke="#16201a" stroke-width="3"/><path d="M32 8v48M26 16h12M26 24h12M26 32h12" stroke="#16201a" stroke-width="3"/><rect x="24" y="38" width="16" height="12" rx="3" fill="#d9461f" stroke="#16201a" stroke-width="2.5"/></svg><span><b data-t="oZip">Pacote completo (.zip)</b><span data-t="oZipN">Baixa tudo junto: JSON, tirinha PNG, legendas SRT, fotos da aldeia, áudios e cenas.</span></span></button>
   </div>
   <div class="nav"><button data-go="cenas" data-t="back">Voltar</button></div>
 </section>
@@ -411,7 +412,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:40px;d
   </div>
   <aside id="teachBox" class="teach hidden"></aside>
   <div class="msg" id="m3" role="status"></div>
-  <div class="acts2"><button data-go="cenas" data-t="edit">Editar cenas</button><button data-go="compartilhar" data-t="qrBtn">Testar no celular</button><button id="new" data-t="new">Novo registro</button></div>
+  <div class="acts2"><button data-go="cenas" data-t="edit">Editar cenas</button><button id="dlZip" class="dark" data-t="dlZip">⬇ Pacote completo (.zip)</button><button data-go="compartilhar" data-t="qrBtn">Testar no celular</button><button id="new" data-t="new">Novo registro</button></div>
 </section>
 
 <!-- compartilhar -->
@@ -448,7 +449,7 @@ st2:"Etapa 2 de 5",t2:"O relato",t2n:"Grave no momento, ou envie uma gravação 
 st3:"Etapa 3 de 5",t3:"Aldeia e módulos de descrição",t3n:"Respondam por texto, áudio, foto ou vídeo. A IA usa só o que for descrito pela comunidade.",villSum:"📸 Fotos do ambiente e da aldeia (9 perguntas)",villLead:"Tire algumas fotos do seu ambiente para podermos entender melhor como é sua aldeia:",modsSum:"🧩 8 módulos de descrição (áudio, texto, foto e elementos)",modsLead:"Cada módulo traz a pergunta orientadora falada e escrita, gravação em áudio, anexo de imagem/vídeo e cadastro de elementos um a um.",listenQ:"🔊 Ouvir",recMod:"🎙️ Áudio",recStop:"⏹ Parar",attachMedia:"📷 Foto / 🎬 Vídeo",attachPhoto:"📷 Tirar / anexar foto",attachPV:"📷 Foto / 🎬 Vídeo",addElem:"+ Adicionar elemento",elemName:"Nome do elemento / objeto / planta",elemDesc:"Descrição / importância",rAmb:"Ambiente",rArq:"Arquitetura",rVest:"Vestimentas",rAder:"Adereços",rGraf:"Grafismos",rPlant:"Plantas",rAnim:"Animais",rObj:"Objetos e ferramentas",nq:"Número de cenas",st:"Estilo do desenho",st1s:"Cores chapadas",st2s:"Gravura em preto e branco",st3s:"Aquarela",ok:"Autorizo registrar este relato e utilizar IA para geração de materiais visuais. O material produzido não será publicizado sem consentimento da comunidade.",conn:"Conectar IA grátis",cfg:"Configurações de IA",cfgnote:"Padrão: Puter (grátis com uma conta Puter, criada com um clique). Sem ele, o site usa o Pollinations, gratuito e sem cadastro, porém mais lento. Com uma chave do Google AI Studio, dá para usar o Gemini. A chave fica só neste navegador.",tp:"Roteiro",ip:"Imagens",free:"Gratuito (Pollinations)",tpLocal:"Sem IA (divide por frases)",key:"Chave do Gemini (opcional)",forget:"Apagar chave deste navegador",go:"Organizar em cenas",aiOn:"IA conectada (Puter)",aiOff:"IA gratuita reserva (mais lenta)",aiLocal:"Arquivo local: IA gratuita reserva",aiLoad:"Carregando IA...",
 st4:"Etapa 4 de 5",t4:"Revisem juntos as cenas",t4n:"O conhecedor confere cada cena: o que aparece, a legenda e quem fala.",ttl:"Título da história",chars:"Personagens e lugar",addSc:"Adicionar cena",scene:"O que aparece (descrição para o desenho)",shot:"Tomada",cap:"Legenda do narrador",spk:"Quem fala",sp:"Fala",rm:"Remover",sc:"Cena",
 st5:"Etapa 5 de 5",t5:"Como a história vai sair?",t5n:"As mesmas cenas revisadas e elementos da biblioteca viram formatos diferentes.",o1:"História ilustrada (Quadrinhos)",o1n:"Tirinha e material didático com legendas e falas, para baixar ou imprimir.",oAnim:"Desenho animado (Vídeo + SRT)",oAnimN:"Cenas animadas com movimento, narração e legendas (.srt) para escola e eventos.",oCont:"História contada (Áudio / Rádio)",oContN:"Narração cena a cena com áudio da comunidade, ideal para rádio comunitária e WhatsApp.",o2n:"Cenas numeradas com a descrição de cada tomada, base para vídeo, 3D e WebGL.",o3:"Ficha / Livro para imprimir (PDF)",o3n:"Folha A4 com fotos da aldeia, referências e cenas para imprimir ou salvar em PDF.",o4:"Dados para 3D / WebGL",o4n:"Arquivo JSON com cenas, fotos da aldeia, módulos e coordenadas para Three.js, Unity WebGL e Gaussian Splatting.",o5:"Cena 3D interativa (WebGL)",o5n:"Palco 3D direto no navegador para girar, dar zoom e navegar pelas cenas.",
-tb1:"Quadrinhos",tbAnim:"Desenho animado",tbCont:"História contada",tb3:"Ficha / PDF",tb4:"Cena 3D (WebGL)",commAppr:"Versão revisada e aprovada pela comunidade (necessária para publicar/compartilhar)",retEdit:"↩ Devolver para ajuste",needApprove:"Marque a aprovação da comunidade acima antes de compartilhar ou publicar.",animPlay:"▶ Assistir desenho animado",animStop:"⏹ Pausar animação",animRec:"⏺ Exportar vídeo (.webm)",animRecIng:"Gravando vídeo das cenas...",animDone:"Vídeo gerado e baixado.",dlSrt:"⬇ Legendas (.srt)",srtOk:"Legendas .srt baixadas.",audPlayAll:"▶ Ouvir história contada",audStop:"⏹ Parar",audRecFull:"🎙️ Gravar narração completa",audPlaySc:"▶ Ouvir cena",glTrail:"Modo trilha 3D",glArc:"Modo arco 3D",glTour:"▶ Tour 3D",glTourStop:"⏸ Pausar tour",glHint:"Arraste para girar em 3D · Roda do mouse ou +/− para zoom · Toque nos números para voar até cada cena.",glPrev:"Cena anterior",glNext:"Próxima cena",glNoSupport:"Este navegador não suportou WebGL 3D. Use o History board ou baixe os dados JSON para 3D.",dl:"Baixar imagem",share:"Compartilhar",copy:"Copiar texto",pr:"Imprimir / Salvar PDF",dlJ:"Baixar dados (JSON)",edit:"Editar cenas",new:"Novo registro",tq:"Teste no seu celular",tqn:"Aponte a câmera para o código. Funciona no navegador, sem instalar nada.",home:"Início",
+tb1:"Quadrinhos",tbAnim:"Desenho animado",tbCont:"História contada",tb3:"Ficha / PDF",tb4:"Cena 3D (WebGL)",commAppr:"Versão revisada e aprovada pela comunidade (necessária para publicar/compartilhar)",retEdit:"↩ Devolver para ajuste",needApprove:"Marque a aprovação da comunidade acima antes de compartilhar ou publicar.",animPlay:"▶ Assistir desenho animado",animStop:"⏹ Pausar animação",animRec:"⏺ Exportar vídeo (.webm)",animRecIng:"Gravando vídeo das cenas...",animDone:"Vídeo gerado e baixado.",animDoneNoAud:"Vídeo gerado sem áudio (grave sua voz em 'História contada' para incluir narração).",dlSrt:"⬇ Legendas (.srt)",srtOk:"Legendas .srt baixadas.",oZip:"Pacote completo (.zip)",oZipN:"Baixa tudo junto: JSON, tirinha PNG, legendas SRT, fotos da aldeia, áudios e cenas.",dlZip:"⬇ Pacote completo (.zip)",zipIng:"Montando pacote .zip...",zipOk:"Pacote completo (.zip) baixado.",audPlayAll:"▶ Ouvir história contada",audStop:"⏹ Parar",audRecFull:"🎙️ Gravar narração completa",audPlaySc:"▶ Ouvir cena",glTrail:"Modo trilha 3D",glArc:"Modo arco 3D",glTour:"▶ Tour 3D",glTourStop:"⏸ Pausar tour",glHint:"Arraste para girar em 3D · Roda do mouse ou +/− para zoom · Toque nos números para voar até cada cena.",glPrev:"Cena anterior",glNext:"Próxima cena",glNoSupport:"Este navegador não suportou WebGL 3D. Use o History board ou baixe os dados JSON para 3D.",dl:"Baixar imagem",share:"Compartilhar",copy:"Copiar texto",pr:"Imprimir / Salvar PDF",dlJ:"Baixar dados (JSON)",edit:"Editar cenas",new:"Novo registro",tq:"Teste no seu celular",tqn:"Aponte a câmera para o código. Funciona no navegador, sem instalar nada.",home:"Início",
 ta:"Sobre o projeto",a1:"Desafio",a1a:"Como reduzir a quebra na transmissão de saberes entre anciãos e jovens indígenas? Como fazer o saber ancestral conversar com dados científicos sobre a ecologia?",a2:"Como funciona",a2t:"O conhecedor conta e o comunicador registra em áudio, texto, fotos e vídeo nos 8 módulos. Depois da revisão comunitária, a história sai como quadrinhos, desenho animado (.webm + .srt), história contada em áudio, history board, ficha PDF ou cena 3D em WebGL.",a3:"A história é de quem conta",a3t:"Seguimos os princípios CARE de dados indígenas. Nada é guardado em servidor e nada é publicizado sem consentimento da comunidade. As gravações ficam só no aparelho.",r1:"tecnologia do protótipo",r2:"histórias reais",r3:"saídas de acordo com cada comunidade",r4:"design e plataforma acessível",r5:"diálogo com dados ecológicos",r6:"métodos de validação",
 short:"Conte um pouco mais: pelo menos duas frases.",need:"Marque a autorização da comunidade antes de continuar.",nokey:"Coloque a chave do Gemini nas configurações, ou escolha outra opção.",split:"Organizando o relato em cenas...",fallback:"A IA de texto não respondeu. Dividi o relato por frases; revisem as cenas.",viaFree:"O Puter não respondeu; usei o serviço reserva.",noScenes:"Organize o relato em cenas primeiro (etapa 3).",drawing:"Desenhando cena",queue:"Na fila, começa em",sec:"s",err:"Não consegui desenhar esta cena. Toque em Refazer.",redo:"Refazer",by:"Relato de",regBy:"registrado por",saved:"Imagem baixada.",copied:"Texto copiado.",taint:"O navegador bloqueou a montagem da imagem. Use Imprimir.",title:"Saber em história",credit:"Ancestral IA · Grupo Cajú · Workshop Amazônia 2026 · imagens geradas por IA a partir das cenas revisadas",creditDemo:"Ancestral IA · Grupo Cajú · Workshop Amazônia 2026 · exemplo ilustrado",jsonOk:"Arquivo de dados 3D/WebGL baixado.",
 mHolder:"Conhecedor(a)",mYouth:"Comunicador(a)",mPeople:"Povo / comunidade",mLang:"Língua",mAxis:"Eixo do saber",mDate:"Data",refsT:"Módulos de descrição",villT:"Registros fotográficos da aldeia",audDescS:"Áudio-descrição",consentT:"Autorizado para registro e geração visual; publicação sujeita ao consentimento da comunidade.",scenesT:"A história"},
@@ -459,7 +460,7 @@ st2:"Step 2 of 5",t2:"The account",t2n:"Record on the spot, or upload a phone re
 st3:"Step 3 of 5",t3:"Village & description modules",t3n:"Answer by text, audio, photo or video. The AI only uses what the community described.",villSum:"📸 Village & environment photos (9 prompts)",villLead:"Take some photos of your surroundings so we can better understand your village:",modsSum:"🧩 8 description modules (audio, text, photo & elements)",modsLead:"Each module has a spoken and written guiding question, audio recording, image/video attachment, and item-by-item entries.",listenQ:"🔊 Listen",recMod:"🎙️ Audio",recStop:"⏹ Stop",attachMedia:"📷 Photo / 🎬 Video",attachPhoto:"📷 Take / attach photo",attachPV:"📷 Photo / 🎬 Video",addElem:"+ Add item",elemName:"Item / object / plant name",elemDesc:"Description / importance",rAmb:"Environment",rArq:"Architecture",rVest:"Clothing",rAder:"Adornments",rGraf:"Body graphics",rPlant:"Plants",rAnim:"Animals",rObj:"Objects and tools",nq:"Number of scenes",st:"Drawing style",st1s:"Flat colours",st2s:"Black and white print",st3s:"Watercolour",ok:"I authorise recording this account and using AI to generate visual materials. Nothing will be published without community consent.",conn:"Connect free AI",cfg:"AI settings",cfgnote:"Default: Puter (free with a Puter account, created with one click). Without it, the site uses Pollinations, free with no sign-up but slower. With a Google AI Studio key you can use Gemini. The key stays in this browser only.",tp:"Script",ip:"Images",free:"Free (Pollinations)",tpLocal:"No AI (split by sentence)",key:"Gemini key (optional)",forget:"Remove key from this browser",go:"Arrange into scenes",aiOn:"AI connected (Puter)",aiOff:"Free backup AI (slower)",aiLocal:"Local file: free backup AI",aiLoad:"Loading AI...",
 st4:"Step 4 of 5",t4:"Review the scenes together",t4n:"The knowledge holder checks each scene: what we see, the caption and who speaks.",ttl:"Story title",chars:"Characters and place",addSc:"Add scene",scene:"What we see (description for the drawing)",shot:"Shot",cap:"Narrator caption",spk:"Speaker",sp:"Line",rm:"Remove",sc:"Scene",
 st5:"Step 5 of 5",t5:"How should the story come out?",t5n:"The same reviewed scenes and library items become different formats.",o1:"Illustrated story (Comic)",o1n:"Comic strip and learning sheet with captions and dialogue.",oAnim:"Animated video (.webm + .srt)",oAnimN:"Animated scenes with motion, narration and .srt subtitles for schools and events.",oCont:"Spoken story (Audio / Radio)",oContN:"Scene-by-scene narration with community audio, ideal for community radio and WhatsApp.",o2n:"Numbered scenes with a description of each shot, a base for video, 3D and WebGL.",o3:"Printable sheet / PDF book",o3n:"A4 sheet with village photos, references and scenes to print or save as PDF.",o4:"Data for 3D / WebGL",o4n:"JSON file with scenes, village photos, modules and coordinates for Three.js, Unity WebGL and Gaussian Splatting.",o5:"Interactive 3D scene (WebGL)",o5n:"Live browser 3D stage to orbit, zoom and navigate through the scenes.",
-tb1:"Comic",tbAnim:"Animated video",tbCont:"Spoken story",tb3:"Sheet / PDF",tb4:"3D Scene (WebGL)",commAppr:"Reviewed and approved by the community (required to publish/share)",retEdit:"↩ Return for edits",needApprove:"Tick community approval above before sharing or publishing.",animPlay:"▶ Watch animated story",animStop:"⏹ Pause animation",animRec:"⏺ Export video (.webm)",animRecIng:"Recording video of scenes...",animDone:"Video generated and downloaded.",dlSrt:"⬇ Subtitles (.srt)",srtOk:".srt subtitles downloaded.",audPlayAll:"▶ Listen to full story",audStop:"⏹ Stop",audRecFull:"🎙️ Record full narration",audPlaySc:"▶ Listen scene",glTrail:"3D trail mode",glArc:"3D arc mode",glTour:"▶ 3D Tour",glTourStop:"⏸ Pause tour",glHint:"Drag to orbit in 3D · Mouse wheel or +/− to zoom · Tap numbers to fly to each scene.",glPrev:"Previous scene",glNext:"Next scene",glNoSupport:"This browser does not support WebGL 3D. Use the History board or download the 3D JSON data.",dl:"Download image",share:"Share",copy:"Copy text",pr:"Print / Save PDF",dlJ:"Download data (JSON)",edit:"Edit scenes",new:"New recording",tq:"Try it on your phone",tqn:"Point your camera at the code. It runs in the browser, nothing to install.",home:"Home",
+tb1:"Comic",tbAnim:"Animated video",tbCont:"Spoken story",tb3:"Sheet / PDF",tb4:"3D Scene (WebGL)",commAppr:"Reviewed and approved by the community (required to publish/share)",retEdit:"↩ Return for edits",needApprove:"Tick community approval above before sharing or publishing.",animPlay:"▶ Watch animated story",animStop:"⏹ Pause animation",animRec:"⏺ Export video (.webm)",animRecIng:"Recording video of scenes...",animDone:"Video generated and downloaded.",animDoneNoAud:"Video exported without audio (record voices in 'Spoken story' to include narration).",dlSrt:"⬇ Subtitles (.srt)",srtOk:".srt subtitles downloaded.",oZip:"Complete package (.zip)",oZipN:"Download everything together: JSON, comic PNG, SRT subtitles, village photos, audio & scenes.",dlZip:"⬇ Complete package (.zip)",zipIng:"Building .zip package...",zipOk:"Complete .zip package downloaded.",audPlayAll:"▶ Listen to full story",audStop:"⏹ Stop",audRecFull:"🎙️ Record full narration",audPlaySc:"▶ Listen scene",glTrail:"3D trail mode",glArc:"3D arc mode",glTour:"▶ 3D Tour",glTourStop:"⏸ Pause tour",glHint:"Drag to orbit in 3D · Mouse wheel or +/− to zoom · Tap numbers to fly to each scene.",glPrev:"Previous scene",glNext:"Next scene",glNoSupport:"This browser does not support WebGL 3D. Use the History board or download the 3D JSON data.",dl:"Download image",share:"Share",copy:"Copy text",pr:"Print / Save PDF",dlJ:"Download data (JSON)",edit:"Edit scenes",new:"New recording",tq:"Try it on your phone",tqn:"Point your camera at the code. It runs in the browser, nothing to install.",home:"Home",
 ta:"About the project",a1:"Challenge",a1a:"How can we address the breakdown in knowledge transfer between Indigenous elders and youth? How can ancestral knowledge enter into dialogue with scientific ecological data?",a2:"How it works",a2t:"The knowledge holder tells; the communicator records audio, text, photos and video across 8 modules. After community review, the story becomes a comic, animated video (.webm + .srt), spoken audio story, history board, printable PDF sheet or live WebGL 3D scene.",a3:"The story belongs to the teller",a3t:"We follow the CARE principles for Indigenous data. Nothing is stored on a server and nothing is published without community consent. Recordings stay on the device.",r1:"prototype technology",r2:"real stories",r3:"outputs shaped to each community",r4:"design and accessible platform",r5:"dialogue with ecological data",r6:"validation methods",
 short:"Tell a little more: at least two sentences.",need:"Tick community consent first.",nokey:"Add the Gemini key in the settings, or choose another option.",split:"Arranging the account into scenes...",fallback:"The text AI did not answer. I split the account by sentence; please review the scenes.",viaFree:"Puter did not answer; I used the backup service.",noScenes:"Arrange the account into scenes first (step 3).",drawing:"Drawing scene",queue:"Queued, starts in",sec:"s",err:"Could not draw this scene. Tap Redo.",redo:"Redo",by:"Account by",regBy:"recorded by",saved:"Image downloaded.",copied:"Text copied.",taint:"The browser blocked building the image. Use Print.",title:"Knowledge in a story",credit:"Ancestral IA · Grupo Cajú · Workshop Amazonia 2026 · AI-generated images from the reviewed scenes",creditDemo:"Ancestral IA · Grupo Cajú · Workshop Amazonia 2026 · illustrated example",jsonOk:"3D/WebGL data file downloaded.",
 mHolder:"Knowledge holder",mYouth:"Communicator",mPeople:"People / community",mLang:"Language",mAxis:"Area of knowledge",mDate:"Date",refsT:"Description modules",villT:"Village photographic records",audDescS:"Audio description",consentT:"Authorised for recording and visual generation; publication subject to community consent.",scenesT:"The story"}};
@@ -677,9 +678,10 @@ async function toggleQuickRec(btn,onBlob){if(quickMr&&quickMr.state==='recording
     const b=new Blob(ch,{type:ch[0]?.type||'audio/webm'});if(b.size)onBlob(b)};
   quickMr.start()}
 const fichaAuds=[],audDescs=[];
-function renderAudClips(list,boxId){const box=$(boxId);box.textContent='';list.forEach((b,idx)=>{const d=document.createElement('div');d.className='el-item';const u=URL.createObjectURL(b);
-  d.innerHTML=`<audio controls src="${u}" style="width:100%;height:36px"></audio><div class="row"><button type="button" class="mini-btn">${esc(t('del'))}</button></div>`;
-  d.querySelector('button').onclick=()=>{list.splice(idx,1);renderAudClips(list,boxId)};box.appendChild(d)})}
+function renderAudClips(list,boxId,onTr){const box=$(boxId);box.textContent='';const msgEl=$('mRec');list.forEach((b,idx)=>{const d=document.createElement('div');d.className='el-item';const u=URL.createObjectURL(b);
+  d.innerHTML=`<audio controls src="${u}" style="width:100%;height:36px"></audio><div class="row"><button type="button" class="mini-btn tr-btn">${esc(t('tr'))}</button><button type="button" class="mini-btn del-btn">${esc(t('del'))}</button></div>`;
+  const trBtn=d.querySelector('.tr-btn');trBtn.onclick=()=>transcribeBlob(b,b.type||'audio/webm',0,$('lang').value,trBtn,msgEl,txt=>{if(onTr)onTr(txt);else{$('audDescText').value=($('audDescText').value.trim()+'\n'+txt).trim();saveDraft()}});
+  d.querySelector('.del-btn').onclick=()=>{list.splice(idx,1);renderAudClips(list,boxId,onTr)};box.appendChild(d)})}
 $('recFichaBtn').onclick=()=>toggleQuickRec($('recFichaBtn'),b=>{fichaAuds.push(b);renderAudClips(fichaAuds,'fichaAudList')});
 $('upFichaAud').onchange=e=>{for(const f of e.target.files)fichaAuds.push(f);e.target.value='';renderAudClips(fichaAuds,'fichaAudList')};
 $('recAudDescBtn').onclick=()=>toggleQuickRec($('recAudDescBtn'),b=>{audDescs.push(b);renderAudClips(audDescs,'audDescList')});
@@ -700,16 +702,28 @@ async function toWav(blob){const ac=new(window.AudioContext||window.webkitAudioC
   w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
   for(let i=0;i<d.length;i++){const s=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,s<0?s*0x8000:s*0x7FFF,true)}return new Blob([v],{type:'audio/wav'})}
 function b64(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)})}
-async function transcribe(it,btn){if(!navigator.onLine){$('mRec').textContent=t('trOffline');return}
-  const hasKey=!!$('key').value.trim(),viaPuter=usesPuter()&&puterReady();if(!viaPuter&&!hasKey){$('mRec').textContent=t('needKeyTr');return}
-  btn.disabled=true;btn.textContent=t('trIng');const done=txt=>{$('story').value=($('story').value.trim()+'\n\n'+txt).trim();it.text=txt;store('put',it).then(renderRecs);$('mRec').textContent=''};
-  if(viaPuter){try{const ext=/mp4|aac/.test(it.mime)?'m4a':/ogg/.test(it.mime)?'ogg':'webm';const r=await withTimeout(window.puter.ai.speech2txt(new File([it.blob],'relato.'+ext,{type:it.mime.split(';')[0]})),180000);
-      const txt=String(r?.text??r??'').trim();if(!txt)throw new Error('vazio');done(txt);return}catch(e){if(!hasKey){$('mRec').textContent=t('trErr')+': '+(e?.message||e?.error?.message||'');btn.disabled=false;btn.textContent=t('tr');return}}}
-  if(it.dur>480){$('mRec').textContent=t('tooLong');btn.disabled=false;btn.textContent=t('tr');return}
-  try{let audio,mime;try{audio=await toWav(it.blob);mime='audio/wav'}catch(e){audio=it.blob;mime=it.mime.split(';')[0]}
-    const j=await gemini('gemini-2.5-flash',{contents:[{parts:[{inlineData:{mimeType:mime,data:await b64(audio)}},{text:`Transcreva fielmente a fala deste áudio. Língua esperada: ${it.lang}. Mantenha as palavras de quem fala, inclusive nomes e termos em língua indígena (escreva como soam). Não resuma, não traduza e não comente. Devolva só o texto transcrito.`}]}]});
-    const txt=(j.candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('').trim();if(!txt)throw new Error('vazio');done(txt)}
-  catch(e){$('mRec').textContent=t('trErr')+': '+(e.message||'');btn.disabled=false;btn.textContent=t('tr')}}
+async function transcribeBlob(blob,mimeStr,dur,langHint,btn,msgEl,onText){
+  const setMsg=m=>{if(msgEl)msgEl.textContent=m;else if(m)alert(m)};
+  if(!navigator.onLine){setMsg(t('trOffline'));return}
+  const hasKey=!!$('key').value.trim(),viaPuter=usesPuter()&&puterReady();
+  if(!viaPuter&&!hasKey){setMsg(t('needKeyTr'));return}
+  const orig=btn.textContent;btn.disabled=true;btn.textContent=t('trIng');
+  const finish=txt=>{btn.disabled=false;btn.textContent=orig;setMsg('');onText(txt)};
+  const mime=(mimeStr||blob.type||'audio/webm').split(';')[0];
+  if(viaPuter){try{const ext=/mp4|aac/.test(mime)?'m4a':/ogg/.test(mime)?'ogg':/wav/.test(mime)?'wav':/mp3|mpeg/.test(mime)?'mp3':'webm';
+      const r=await withTimeout(window.puter.ai.speech2txt(new File([blob],'audio.'+ext,{type:mime})),180000);
+      const txt=String(r?.text??r??'').trim();if(!txt)throw new Error('vazio');finish(txt);return}
+    catch(e){if(!hasKey){setMsg(t('trErr')+': '+(e?.message||e?.error?.message||''));btn.disabled=false;btn.textContent=orig;return}}}
+  if(dur>480){setMsg(t('tooLong'));btn.disabled=false;btn.textContent=orig;return}
+  try{let audio,amime;try{audio=await toWav(blob);amime='audio/wav'}catch(e){audio=blob;amime=mime}
+    const j=await gemini('gemini-2.5-flash',{contents:[{parts:[{inlineData:{mimeType:amime,data:await b64(audio)}},{text:`Transcreva fielmente a fala deste áudio. Língua esperada: ${langHint||$('lang').value}. Mantenha as palavras de quem fala, inclusive nomes e termos em língua indígena (escreva como soam). Não resuma, não traduza e não comente. Devolva só o texto transcrito.`}]}]});
+    const txt=(j.candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('').trim();
+    if(!txt)throw new Error('vazio');finish(txt)}
+  catch(e){setMsg(t('trErr')+': '+(e.message||''));btn.disabled=false;btn.textContent=orig}}
+async function transcribe(it,btn){
+  await transcribeBlob(it.blob,it.mime,it.dur,it.lang,btn,$('mRec'),txt=>{
+    $('story').value=($('story').value.trim()+'\n\n'+txt).trim();
+    it.text=txt;store('put',it).then(renderRecs);saveDraft()})}
 
 /* IA de texto e módulos V2 */
 const RULES=`Respect rules: the knowledge holder owns this account. Keep names, places, plants, animals and words as told. Use cultural elements (clothing, adornments such as a cocar/headdress, body graphics, architecture such as an oca or maloca, rituals) ONLY as they appear in the local references or in the account itself, and depict them faithfully; never add generic "Indian costume" elements that were not described. Show people as real, specific, contemporary people of the named community. Show illness, bites and treatment with care, without graphic wounds. No sexualised content.`;
@@ -776,7 +790,10 @@ function renderVillage(){const box=$('villageBox');if(!box)return;box.textConten
       const rb=document.createElement('button');rb.type='button';rb.className='mini-btn';rb.textContent=t('recMod');
       rb.onclick=()=>toggleQuickRec(rb,b=>{d.audio=b;renderVillage()});
       act.append(lbl,rb);addMediaPreview(act,d.media,()=>{d.media=null;renderVillage()});card.appendChild(act);
-      if(d.audio){const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(d.audio);au.style.cssText='width:100%;height:34px';card.appendChild(au)}
+      if(d.audio){const arow=document.createElement('div');arow.className='row';const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(d.audio);au.style.cssText='flex:1;height:34px';
+        const trb=document.createElement('button');trb.type='button';trb.className='mini-btn';trb.textContent=t('tr');
+        trb.onclick=()=>transcribeBlob(d.audio,d.audio.type||'audio/webm',0,$('lang').value,trb,$('m1'),txt=>{d.note=(d.note.trim()+' '+txt).trim();inp.value=d.note;updateBadges();saveDraft()});
+        arow.append(au,trb);card.appendChild(arow)}
       const inp=document.createElement('input');inp.style.cssText='min-height:38px;border:1.5px solid #cfd6cc;border-radius:8px;padding:0 8px;background:#fff;font-size:14px';
       inp.placeholder=vp.type==='photoText'?(L==='pt'?'Descreva como são usados nas pinturas corporais...':'Describe how they are used in body painting...'):(L==='pt'?'Observação opcional...':'Optional note...');
       inp.value=d.note;inp.oninput=()=>{d.note=inp.value;updateBadges();saveDraft()};card.appendChild(inp);
@@ -808,7 +825,9 @@ function renderModules(){const box=$('modsBox');if(!box)return;box.textContent='
     d.media.forEach((md,mi)=>addMediaPreview(acts,md,()=>{d.media.splice(mi,1);renderModules()}));
     card.appendChild(acts);
     d.audios.forEach((ab,ai)=>{const row=document.createElement('div');row.className='row';const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(ab);au.style.cssText='flex:1;height:34px';
-      const del=document.createElement('button');del.type='button';del.className='mini-btn';del.textContent='×';del.onclick=()=>{d.audios.splice(ai,1);renderModules()};row.append(au,del);card.appendChild(row)});
+      const trb=document.createElement('button');trb.type='button';trb.className='mini-btn';trb.textContent=t('tr');
+      trb.onclick=()=>transcribeBlob(ab,ab.type||'audio/webm',0,$('lang').value,trb,$('m1'),txt=>{d.text=(d.text.trim()+'\n'+txt).trim();ta.value=d.text;updateBadges();saveDraft()});
+      const del=document.createElement('button');del.type='button';del.className='mini-btn';del.textContent='×';del.onclick=()=>{d.audios.splice(ai,1);renderModules()};row.append(au,trb,del);card.appendChild(row)});
     if(d.items.length){const elL=document.createElement('div');elL.className='el-list';
       d.items.forEach((el,ei)=>{const row=document.createElement('div');row.className='el-item';
         const nm=document.createElement('input');nm.placeholder=t('elemName');nm.value=el.name;nm.oninput=()=>{el.name=nm.value;updateBadges();saveDraft()};
@@ -820,7 +839,10 @@ function renderModules(){const box=$('modsBox');if(!box)return;box.textContent='
         eml.querySelector('input').onchange=e=>{const f=e.target.files[0];if(f){el.media={blob:f,type:f.type};renderModules()}};
         const edel=document.createElement('button');edel.type='button';edel.className='mini-btn';edel.textContent=t('rm');edel.onclick=()=>{d.items.splice(ei,1);renderModules()};
         r2.append(erb,eml,edel);addMediaPreview(r2,el.media,()=>{el.media=null;renderModules()});
-        row.append(nm,ds,r2);if(el.audio){const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(el.audio);au.style.cssText='width:100%;height:32px';row.appendChild(au)}
+        row.append(nm,ds,r2);if(el.audio){const arow=document.createElement('div');arow.className='row';const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(el.audio);au.style.cssText='flex:1;height:32px';
+          const trb=document.createElement('button');trb.type='button';trb.className='mini-btn';trb.textContent=t('tr');
+          trb.onclick=()=>transcribeBlob(el.audio,el.audio.type||'audio/webm',0,$('lang').value,trb,$('m1'),txt=>{el.desc=(el.desc.trim()+' '+txt).trim();ds.value=el.desc;updateBadges();saveDraft()});
+          arow.append(au,trb);row.appendChild(arow)}
         elL.appendChild(row)});card.appendChild(elL)}
     box.appendChild(card)});
   updateBadges()}
@@ -841,8 +863,33 @@ async function gemini(model,body){const k=$('key').value.trim();if(!k)throw new 
 async function askFree(prompt){let last;for(let att=0;att<2;att++){if(att)await sleep(4000);const c=new AbortController();const to=setTimeout(()=>c.abort(),120000);
   try{const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify({model:'openai',messages:[{role:'user',content:prompt}],seed})});
     if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();const txt=j.choices?.[0]?.message?.content||'';if(txt.trim())return txt;throw new Error('vazio')}catch(e){last=e}finally{clearTimeout(to)}}throw last}
-async function askText(prompt){const p=$('tp').value;
-  if(p==='gemini'){const j=await gemini('gemini-2.5-flash',{contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json'}});return(j.candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('')}
+async function downscaleImgPart(blob){
+  if(!blob||!(blob.type||'').startsWith('image/'))return null;
+  const u=URL.createObjectURL(blob);
+  try{
+    const im=await new Promise((ok,no)=>{const img=new Image();img.onload=()=>ok(img);img.onerror=no;img.src=u});
+    const maxS=512,s=Math.min(1,maxS/Math.max(im.naturalWidth||1,im.naturalHeight||1));
+    const cv=document.createElement('canvas');cv.width=Math.max(1,Math.round((im.naturalWidth||1)*s));cv.height=Math.max(1,Math.round((im.naturalHeight||1)*s));
+    cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+    const data=cv.toDataURL('image/jpeg',0.8).split(',')[1];
+    return data?{inlineData:{mimeType:'image/jpeg',data}}:null
+  }catch(e){return null}finally{URL.revokeObjectURL(u)}}
+async function collectFieldImgParts(maxImgs=6){
+  const candidates=[];
+  VILLAGE_PROMPTS.forEach((vp,i)=>{const d=villageData[i];if(!d)return;
+    if(d.media?.blob)candidates.push({label:vp.q.en||vp.q[L],blob:d.media.blob});
+    if(d.items)d.items.forEach((it,k)=>{if(it.media?.blob)candidates.push({label:`${vp.q.en} #${k+1}${it.name?' ('+it.name+')':''}`,blob:it.media.blob})})});
+  MOD_DEFS.forEach(m=>{const d=modData[m.id];if(!d)return;
+    d.media.forEach(mb=>{if(mb?.blob)candidates.push({label:m.k,blob:mb.blob})});
+    d.items.forEach(el=>{if(el.media?.blob)candidates.push({label:`${m.k}${el.name?' ('+el.name+')':''}`,blob:el.media.blob})})});
+  const out=[];
+  for(const c of candidates){
+    if(out.length>=maxImgs)break;
+    const part=await downscaleImgPart(c.blob);
+    if(part)out.push({label:c.label,part})}
+  return out}
+async function askText(prompt,imgParts=[]){const p=$('tp').value;
+  if(p==='gemini'){const parts=[...imgParts.map(x=>x.part),{text:prompt}];const j=await gemini('gemini-2.5-flash',{contents:[{parts}],generationConfig:{responseMimeType:'application/json'}});return(j.candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('')}
   if(p==='puter'&&!isFile){if(puterReady()){try{const r=await withTimeout(window.puter.ai.chat(prompt),90000);const txt=puterText(r);if(txt.trim())return txt}catch(e){}askText.fell=true}return askFree(prompt)}
   if(p==='local')throw new Error('local');return askFree(prompt)}
 function localSplit(story,n){let ss=(story.replace(/\s+/g,' ').match(/[^.!?]+[.!?]*/g)||[]).map(x=>x.trim()).filter(Boolean);
@@ -854,7 +901,9 @@ $('go').onclick=async()=>{const s=$('story').value.trim();if(s.split(/[.!?]/).fi
   if(($('tp').value==='gemini'||$('ip').value==='gemini')&&!$('key').value.trim()){$('m1').textContent=t('nokey');return}
   if(listening&&rec){rec._keep=false;rec.stop()}if(recording)stopRecording();drawRun++;isDemo=false;imgs=[];
   const n=+$('nq').value,minTalk=Math.ceil(n/2);$('go').disabled=true;$('m1').textContent=t('split');const out=L==='pt'?'Brazilian Portuguese':'English';let r=null,fell=false;askText.fell=false;
-  try{const txt=await askText(`You turn an oral account told by an Indigenous knowledge holder into a ${n}-scene illustrated story.\n${RULES}\nContext given by the people recording it:\n${context()||'(none)'}\n\nWrite in ${out}: title, shot, caption, speaker and speech. Captions are the narrator's words, short (max 20 words), close to the teller's own words. At least ${minTalk} scenes must have a short line of dialogue (max 15 words) spoken by a named character of the account (use the knowledge holder's and the young person's names when given); dialogue must stay true to the account and never add facts it does not contain; use "" for speaker and speech when nobody speaks. "shot" says in one sentence what we see and the camera distance (wide, medium, close). "scene" is the same visual description in English for an illustrator (who, where, action, time of day), with no text or letters in the image.\nReturn only JSON: {"title":string,"characters":string (English: each person's age, build, hair and clothes, and the place, using the local references exactly as described and nothing else),"panels":[{"scene":string,"shot":string,"caption":string,"speaker":string,"speech":string}]} with exactly ${n} panels.\n\nAccount:\n"""${s}"""`);
+  const imgRefs=$('tp').value==='gemini'?await collectFieldImgParts(6):[];
+  const imgNote=imgRefs.length?`\nAttached field photos (${imgRefs.map((x,idx)=>`Photo ${idx+1}: ${x.label}`).join('; ')}): use concrete visual details actually visible in these photos (clothes, dwellings, surroundings, plants, patterns, objects) for "characters" and "scene", without inventing stereotypes.`:'';
+  try{const txt=await askText(`You turn an oral account told by an Indigenous knowledge holder into a ${n}-scene illustrated story.\n${RULES}\nContext given by the people recording it:\n${context()||'(none)'}${imgNote}\n\nWrite in ${out}: title, shot, caption, speaker and speech. Captions are the narrator's words, short (max 20 words), close to the teller's own words. At least ${minTalk} scenes must have a short line of dialogue (max 15 words) spoken by a named character of the account (use the knowledge holder's and the young person's names when given); dialogue must stay true to the account and never add facts it does not contain; use "" for speaker and speech when nobody speaks. "shot" says in one sentence what we see and the camera distance (wide, medium, close). "scene" is the same visual description in English for an illustrator (who, where, action, time of day), with no text or letters in the image.\nReturn only JSON: {"title":string,"characters":string (English: each person's age, build, hair and clothes, and the place, using the local references and photos exactly as observed and nothing else),"panels":[{"scene":string,"shot":string,"caption":string,"speaker":string,"speech":string}]} with exactly ${n} panels.\n\nAccount:\n"""${s}"""`,imgRefs);
     r=pickJSON(txt);if(!Array.isArray(r.panels)||!r.panels.length)throw new Error('json')}
   catch(e){r=localSplit(s,n);fell=$('tp').value!=='local'}
   script={title:String(r.title||''),characters:String(r.characters||''),panels:r.panels.slice(0,8).map(p=>({scene:String(p.scene||''),shot:String(p.shot||''),caption:String(p.caption||''),speaker:String(p.speaker||''),speech:String(p.speech||'')}))};
@@ -870,7 +919,7 @@ $('addSc').onclick=()=>{if(!script||script.panels.length>=8)return;script.panels
 
 /* saída */
 document.querySelectorAll('[data-out]').forEach(b=>b.onclick=()=>{const o=b.dataset.out;if(!script){$('m1').textContent=t('noScenes');go('referencias');return}
-  if(o==='json'){dlJson();return}tab=o;go('resultado')});
+  if(o==='json'){dlJson();return}if(o==='zip'){tab='tirinha';go('resultado');dlZipPackage();return}tab=o;go('resultado')});
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;renderResult()});
 
 /* desenho */
@@ -886,7 +935,10 @@ async function freeImage(prompt,onWait,sd){const url=`https://image.pollinations
     catch(e){lastFree=Date.now()}finally{clearTimeout(to)}}throw new Error('limit')}
 async function puterImage(prompt){if(!puterReady())throw new Error('puter off');const im=await withTimeout(window.puter.ai.txt2img(prompt,{quality:'low',aspect_ratio:'4:3'}),150000);const src=im?.src||String(im||'');if(!src)throw new Error('noimg');
   try{const r=await fetch(src);const b=await r.blob();if(b.type.startsWith('image/'))return b}catch(e){}return src}
-async function gemImage(prompt){const j=await gemini('gemini-2.5-flash-image',{contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:['IMAGE'],imageConfig:{aspectRatio:'4:3'}}});
+async function gemImage(prompt){const refImgs=await collectFieldImgParts(3);
+  const fullPrompt=refImgs.length?`${prompt} Visually match the real clothing, village architecture, plants and cultural patterns shown in the attached reference photos.`:prompt;
+  const parts=[...refImgs.map(x=>x.part),{text:fullPrompt}];
+  const j=await gemini('gemini-2.5-flash-image',{contents:[{parts}],generationConfig:{responseModalities:['IMAGE'],imageConfig:{aspectRatio:'4:3'}}});
   const part=(j.candidates?.[0]?.content?.parts||[]).find(x=>x.inlineData||x.inline_data);if(!part)throw new Error('noimg');const d=part.inlineData||part.inline_data;
   const bin=atob(d.data);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:d.mimeType||d.mime_type||'image/png'})}
 function loadImg(src,cors){return new Promise((ok,no)=>{const im=new Image();if(cors)im.crossOrigin='anonymous';im.onload=()=>ok(im);im.onerror=no;im.src=src})}
@@ -938,14 +990,14 @@ function renderSheet(){const meta=[[t('mHolder'),$('holder').value],[t('mYouth')
   const vs=collectVillageSummary(),ad=$('audDescText').value.trim(),d=isDemo?DEMOS.find(x=>x.id===demoId):null,info=d?.teach?.[L];
   $('sheet').innerHTML=`<h3>${esc(script.title||t('title'))}</h3><div class="meta">${meta.map(m=>`<div><b>${esc(m[0])}:</b> ${esc(m[1])}</div>`).join('')}</div>${ad?`<p class="note"><b>${esc(t('audDescS'))}:</b> ${esc(ad)}</p>`:''}<h4>${esc(t('scenesT'))}</h4><div class="pp">${script.panels.map((p,i)=>`<div>${thumb(i)}<p><b>${i+1}.</b> ${esc(p.caption)}${p.speech?`<br><i>${esc(p.speaker?p.speaker+': ':'')}</i>“${esc(p.speech)}”`:''}</p></div>`).join('')}</div>${rf.length?`<h4>${esc(t('refsT'))}</h4><ul>${rf.map(r=>`<li><b>${esc(r[0])}:</b> ${esc(r[1])}</li>`).join('')}</ul>`:''}${vs.length?`<h4>${esc(t('villT'))}</h4><ul>${vs.map(v=>`<li><b>${esc(v.question)}:</b> ${v.items?v.items.map(x=>esc([x.name,x.importance].filter(Boolean).join(' — '))).join('; '):esc(v.note||(v.has_media?'📷':'🎙️'))}</li>`).join('')}</ul>`:''}${info?`<h4>${esc(t('teachHead'))}</h4><p style="font-size:14px;margin:0 0 6px">${esc(info.summary)}</p><ul>${info.points.map(pt=>`<li>${esc(pt)}</li>`).join('')}</ul>`:''}<p class="note" style="margin-top:14px">${esc(t('consentT'))} ${esc(isDemo?t('creditDemo'):t('credit'))}</p>`}
 function webglStageCoords(n,mode){const out=[];for(let i=0;i<n;i++){if(mode==='trail'){out.push({x:i%2===0?-1.05:1.05,y:0.05,z:-i*2.15,rotY:i%2===0?0.26:-0.26})}else{const R=2.9+n*0.26,a=n===1?0:(i-(n-1)/2)*(Math.PI*0.86/(n-1));out.push({x:Math.sin(a)*R,y:0.05,z:-Math.cos(a)*R+R*0.42,rotY:-a})}}return out}
-function dlJson(){const d=isDemo?DEMOS.find(x=>x.id===demoId):null;const coords=webglStageCoords(script.panels.length,glState.layout);
-  const data={project:'Ancestral IA · Grupo Cajú · Workshop Amazônia 2026 (v2)',created:new Date().toISOString(),community_approved:$('commApproved').checked,title:script.title,knowledge_holder:$('holder').value,communicator:$('youth').value,people:$('people').value,language:langLabel(),area_of_knowledge:axisLabel(),audio_description:$('audDescText').value.trim(),
+function buildStoryData(){const d=isDemo?DEMOS.find(x=>x.id===demoId):null;const coords=webglStageCoords(script.panels.length,glState.layout);
+  return{project:'Ancestral IA · Grupo Cajú · Workshop Amazônia 2026 (v2)',created:new Date().toISOString(),community_approved:$('commApproved').checked,title:script.title,knowledge_holder:$('holder').value,communicator:$('youth').value,people:$('people').value,language:langLabel(),area_of_knowledge:axisLabel(),audio_description:$('audDescText').value.trim(),
   description_modules:Object.fromEntries(MOD_DEFS.map(m=>{const md=modData[m.id];return[m.k,{text:md.text.trim(),audio_count:md.audios.length,media_count:md.media.length,elements:md.items.map(el=>({name:el.name,description:el.desc,has_audio:!!el.audio,has_media:!!el.media}))}]})),
   village_field_photos:collectVillageSummary(),characters:script.characters,
   ...(d?.teach?.[L]?{documented_knowledge:d.teach[L]}:{}),
   webgl_stage:{layout:glState.layout,panel_aspect:'4:3',scenes:script.panels.map((p,i)=>({n:i+1,position:[+coords[i].x.toFixed(3),+coords[i].y.toFixed(3),+coords[i].z.toFixed(3)],rotation_y:+coords[i].rotY.toFixed(3),shot:p.shot,scene_description_en:p.scene,caption:p.caption,speaker:p.speaker,speech:p.speech}))},
-  scenes:script.panels.map((p,i)=>({n:i+1,shot:p.shot,scene_description_en:p.scene,caption:p.caption,speaker:p.speaker,speech:p.speech}))};
-  saveBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),fname()+'.json');$('m3').textContent=t('jsonOk')}
+  scenes:script.panels.map((p,i)=>({n:i+1,shot:p.shot,scene_description_en:p.scene,caption:p.caption,speaker:p.speaker,speech:p.speech}))}}
+function dlJson(){saveBlob(new Blob([JSON.stringify(buildStoryData(),null,2)],{type:'application/json'}),fname()+'.json');$('m3').textContent=t('jsonOk')}
 $('dlJ').onclick=dlJson;$('dlJ2').onclick=dlJson;$('prB').onclick=()=>window.print();$('prF').onclick=()=>window.print();
 $('commApproved').onchange=()=>{const ok=$('commApproved').checked;$('commApproved').dataset.user=ok?'1':'';$('approveBar').classList.toggle('ok',ok)};
 
@@ -970,22 +1022,109 @@ $('animPlay').onclick=()=>{if(animPlaying){stopAnim();return}if(!script)return;
     if(idx!==lastIdx){lastIdx=idx;const p=script.panels[idx];speakQ([p.caption,p.speaker?p.speaker+': '+p.speech:p.speech].filter(Boolean).join('. '))}
     drawAnimFrame(idx,(tot%SEC)/SEC);animRaf=requestAnimationFrame(tick)};
   animRaf=requestAnimationFrame(tick)};
-$('animRec').onclick=()=>{if(!script)return;if(!$('commApproved').checked){$('m3').textContent=t('needApprove');return}
+$('animRec').onclick=async()=>{if(!script)return;if(!$('commApproved').checked){$('m3').textContent=t('needApprove');return}
   const cv=$('animCv');if(!cv.captureStream||!window.MediaRecorder){$('animSt').textContent=t('noRec');return}
-  stopAnim();const mime=['video/webm;codecs=vp9','video/webm','video/mp4'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+  stopAnim();$('animRec').disabled=true;$('animSt').textContent=t('animRecIng');
+  const n=script.panels.length;let sceneDurs=Array(n).fill(3.5),actx=null,hasMixedAudio=false,dest=null,sources=[];
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(AC&&(sceneAuds.some(Boolean)||fullNarrBlob)){
+    try{
+      actx=new AC();if(actx.state==='suspended')await Promise.race([actx.resume().catch(()=>{}),sleep(350)]);
+      dest=actx.createMediaStreamDestination();
+      if(sceneAuds.some(Boolean)){
+        const decs=await Promise.all(script.panels.map(async(_,i)=>{const b=sceneAuds[i];if(!b)return null;try{return await actx.decodeAudioData(await b.arrayBuffer())}catch(e){return null}}));
+        if(decs.some(Boolean)){
+          hasMixedAudio=actx.state==='running';
+          sceneDurs=decs.map(d=>d?Math.max(3.5,d.duration+0.35):3.5);
+          if(hasMixedAudio){let off=0.08;
+            decs.forEach((d,i)=>{if(d){const src=actx.createBufferSource();src.buffer=d;src.connect(dest);sources.push({src,at:off})}off+=sceneDurs[i]})}}}
+      else if(fullNarrBlob){
+        try{const fd=await actx.decodeAudioData(await fullNarrBlob.arrayBuffer());
+          hasMixedAudio=actx.state==='running';const tot=Math.max(n*3.5,fd.duration+0.4);sceneDurs=Array(n).fill(tot/n);
+          if(hasMixedAudio){const src=actx.createBufferSource();src.buffer=fd;src.connect(dest);sources.push({src,at:0.08})}}catch(e){}}
+      if(!hasMixedAudio){try{await actx.close()}catch(e){}actx=null;dest=null}
+    }catch(e){if(actx){try{await actx.close()}catch(_){}}actx=null;dest=null;hasMixedAudio=false}}
+  const mimeCandidates=hasMixedAudio?['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4']:['video/webm;codecs=vp9','video/webm','video/mp4'];
+  const mime=mimeCandidates.find(m=>MediaRecorder.isTypeSupported(m))||'';
   const ext=mime.includes('mp4')?'mp4':'webm';
-  const st=cv.captureStream(24),mr2=mime?new MediaRecorder(st,{mimeType:mime}):new MediaRecorder(st);
+  const cvSt=cv.captureStream(24);
+  const st=hasMixedAudio&&dest?new MediaStream([...cvSt.getVideoTracks(),...dest.stream.getAudioTracks()]):cvSt;
+  const mr2=mime?new MediaRecorder(st,{mimeType:mime}):new MediaRecorder(st);
   const ch=[];mr2.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
-  mr2.onstop=()=>{saveBlob(new Blob(ch,{type:mr2.mimeType||mime||'video/webm'}),fname()+'.'+ext);$('animSt').textContent=t('animDone');$('animRec').disabled=false};
-  $('animRec').disabled=true;$('animSt').textContent=t('animRecIng');mr2.start();
-  const t0=performance.now(),SEC=3.5,n=script.panels.length;
-  const recTick=now=>{const tot=(now-t0)/1000,idx=Math.floor(tot/SEC);if(idx>=n){mr2.stop();drawAnimFrame(n-1,1);return}
-    drawAnimFrame(idx,(tot%SEC)/SEC);requestAnimationFrame(recTick)};
+  mr2.onstop=()=>{sources.forEach(s=>{try{s.src.stop()}catch(e){}});if(actx){try{actx.close()}catch(e){}}
+    saveBlob(new Blob(ch,{type:mr2.mimeType||mime||'video/webm'}),fname()+'.'+ext);
+    $('animSt').textContent=hasMixedAudio?t('animDone'):t('animDoneNoAud');$('animRec').disabled=false};
+  const starts=[];let acc=0;sceneDurs.forEach(d=>{starts.push(acc);acc+=d});const totalDur=acc;
+  if(actx&&sources.length){const base=actx.currentTime;sources.forEach(s=>s.src.start(base+s.at))}
+  mr2.start();const t0=performance.now();
+  const recTick=now=>{const tot=(now-t0)/1000;if(tot>=totalDur){if(mr2.state==='recording')mr2.stop();drawAnimFrame(n-1,1);return}
+    let idx=n-1;for(let i=0;i<n;i++){if(tot<starts[i]+sceneDurs[i]){idx=i;break}}
+    drawAnimFrame(idx,Math.min(1,Math.max(0,(tot-starts[idx])/sceneDurs[idx])));requestAnimationFrame(recTick)};
   requestAnimationFrame(recTick)};
 function srtTime(sec){const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=Math.floor(sec%60),ms=Math.round((sec%1)*1000);
   return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')},${String(ms).padStart(3,'0')}`}
-$('dlSrt').onclick=()=>{if(!script)return;const SEC=4.5;const srt=script.panels.map((p,i)=>`${i+1}\n${srtTime(i*SEC)} --> ${srtTime((i+1)*SEC-0.1)}\n${[p.caption,p.speech?(p.speaker?p.speaker+': ':'')+p.speech:''].filter(Boolean).join('\n')}`).join('\n\n');
-  saveBlob(new Blob([srt],{type:'text/plain;charset=utf-8'}),fname()+'.srt');$('animSt').textContent=t('srtOk')};
+function buildSrt(sec=4.5){return script.panels.map((p,i)=>`${i+1}\n${srtTime(i*sec)} --> ${srtTime((i+1)*sec-0.1)}\n${[p.caption,p.speech?(p.speaker?p.speaker+': ':'')+p.speech:''].filter(Boolean).join('\n')}`).join('\n\n')}
+$('dlSrt').onclick=()=>{if(!script)return;saveBlob(new Blob([buildSrt()],{type:'text/plain;charset=utf-8'}),fname()+'.srt');$('animSt').textContent=t('srtOk')};
+
+/* pacote completo (.zip sem dependências externas) */
+const CRC_TBL=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[i]=c>>>0}return t})();
+function crc32(u8){let c=0xffffffff;for(let i=0;i<u8.length;i++)c=CRC_TBL[(c^u8[i])&0xff]^(c>>>8);return(c^0xffffffff)>>>0}
+function buildZip(entries){
+  const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;
+  for(const ent of entries){
+    const nm=enc.encode(ent.name),data=ent.data instanceof Uint8Array?ent.data:new Uint8Array(ent.data),crc=crc32(data);
+    const lh=new Uint8Array(30+nm.length),lv=new DataView(lh.buffer);
+    lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);lv.setUint16(8,0,true);
+    lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,nm.length,true);
+    lh.set(nm,30);locals.push(lh,data);
+    const ch=new Uint8Array(46+nm.length),cv=new DataView(ch.buffer);
+    cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);
+    cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,nm.length,true);
+    cv.setUint32(42,offset,true);ch.set(nm,46);centrals.push(ch);offset+=lh.length+data.length}
+  const cdSize=centrals.reduce((s,c)=>s+c.length,0);
+  const eocd=new Uint8Array(22),ev=new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true);ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);
+  ev.setUint32(12,cdSize,true);ev.setUint32(16,offset,true);
+  return new Blob([...locals,...centrals,eocd],{type:'application/zip'})}
+function mediaExt(mime,def='bin'){mime=(mime||'').toLowerCase();
+  if(mime.includes('png'))return'png';if(mime.includes('jpeg')||mime.includes('jpg'))return'jpg';if(mime.includes('webp'))return'webp';if(mime.includes('svg'))return'svg';
+  if(mime.includes('mp4'))return mime.startsWith('audio')?'m4a':'mp4';if(mime.includes('ogg'))return'ogg';if(mime.includes('wav'))return'wav';if(mime.includes('mpeg')||mime.includes('mp3'))return'mp3';if(mime.includes('webm'))return'webm';
+  return def}
+async function imgToU8(im){
+  try{const cv=document.createElement('canvas');cv.width=im.naturalWidth||800;cv.height=im.naturalHeight||600;cv.getContext('2d').drawImage(im,0,0);
+    const b=await new Promise(res=>cv.toBlob(res,'image/png'));if(b)return new Uint8Array(await b.arrayBuffer())}catch(e){}
+  try{const r=await fetch(im.src);if(r.ok)return new Uint8Array(await r.arrayBuffer())}catch(e){}
+  return null}
+async function dlZipPackage(){
+  if(!script){$('m3').textContent=t('noScenes');return}
+  $('m3').textContent=t('zipIng');
+  const enc=new TextEncoder(),entries=[];
+  const addText=(name,txt)=>entries.push({name,data:enc.encode(txt)});
+  const addBlob=async(name,b)=>{if(b)entries.push({name,data:new Uint8Array(await b.arrayBuffer())})};
+  addText('historia-dados.json',JSON.stringify(buildStoryData(),null,2));
+  addText('legendas.srt',buildSrt());
+  renderSheet();
+  addText('ficha-impressao.html',`<!doctype html><html lang="${L}"><meta charset="utf-8"><title>${esc(script.title||t('title'))}</title><style>body{font-family:sans-serif;max-width:860px;margin:24px auto;padding:0 16px;color:#16201a}h3,h4{margin:14px 0 6px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14px;border-bottom:1px solid #ddd;padding-bottom:10px}.pp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pp img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid #ccc;border-radius:6px}</style><body>${$('sheet').innerHTML}</body></html>`);
+  if(imgs.length&&imgs.every(Boolean)){try{const png=pngCache||await render();await addBlob('tirinha.png',png)}catch(e){}}
+  for(let i=0;i<imgs.length;i++){if(imgs[i]){const u8=await imgToU8(imgs[i]);if(u8)entries.push({name:`cenas/cena-${String(i+1).padStart(2,'0')}.png`,data:u8})}}
+  for(let i=0;i<VILLAGE_PROMPTS.length;i++){const d=villageData[i];if(!d)continue;
+    if(d.media?.blob)await addBlob(`aldeia/${String(i+1).padStart(2,'0')}-midia.${mediaExt(d.media.type,'jpg')}`,d.media.blob);
+    if(d.audio)await addBlob(`aldeia/${String(i+1).padStart(2,'0')}-audio.${mediaExt(d.audio.type,'webm')}`,d.audio);
+    if(d.items)for(let k=0;k<d.items.length;k++){if(d.items[k].media?.blob)await addBlob(`aldeia/${String(i+1).padStart(2,'0')}-item-${k+1}.${mediaExt(d.items[k].media.type,'jpg')}`,d.items[k].media.blob)}}
+  for(const m of MOD_DEFS){const d=modData[m.id];if(!d)continue;
+    for(let k=0;k<d.media.length;k++)if(d.media[k]?.blob)await addBlob(`modulos/${m.id}-midia-${k+1}.${mediaExt(d.media[k].type,'jpg')}`,d.media[k].blob);
+    for(let k=0;k<d.audios.length;k++)if(d.audios[k])await addBlob(`modulos/${m.id}-audio-${k+1}.${mediaExt(d.audios[k].type,'webm')}`,d.audios[k]);
+    for(let k=0;k<d.items.length;k++){const el=d.items[k];
+      if(el.media?.blob)await addBlob(`modulos/${m.id}-el-${k+1}.${mediaExt(el.media.type,'jpg')}`,el.media.blob);
+      if(el.audio)await addBlob(`modulos/${m.id}-el-${k+1}-audio.${mediaExt(el.audio.type,'webm')}`,el.audio)}}
+  for(let i=0;i<fichaAuds.length;i++)await addBlob(`audios/ficha-${i+1}.${mediaExt(fichaAuds[i].type,'webm')}`,fichaAuds[i]);
+  for(let i=0;i<audDescs.length;i++)await addBlob(`audios/audiodescricao-${i+1}.${mediaExt(audDescs[i].type,'webm')}`,audDescs[i]);
+  if(fullNarrBlob)await addBlob(`audios/narracao-completa.${mediaExt(fullNarrBlob.type,'webm')}`,fullNarrBlob);
+  for(let i=0;i<sceneAuds.length;i++)if(sceneAuds[i])await addBlob(`audios/cena-${String(i+1).padStart(2,'0')}.${mediaExt(sceneAuds[i].type,'webm')}`,sceneAuds[i]);
+  try{const recs=await store('all');for(let i=0;i<recs.length;i++)if(recs[i]?.blob)await addBlob(`audios/relato-${i+1}.${mediaExt(recs[i].mime,'webm')}`,recs[i].blob)}catch(e){}
+  saveBlob(buildZip(entries),fname()+'-pacote.zip');
+  $('m3').textContent=t('zipOk')}
+$('dlZip').onclick=dlZipPackage;
 
 /* história contada (áudio / rádio comunitária) */
 let audIdx=-1,audPlayRun=0,fullNarrBlob=null,sceneAuds=[],curAudEl=null;
