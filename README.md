@@ -1,6 +1,6 @@
 # Ancestral IA · Grupo Cajú · Saberes em histórias
 
-Site/protótipo feito para o Workshop Amazônia 2026 (Alter do Chão, 8 a 11/12/2026), a pedido do prof. Marcos Seruffo (LIIS/UFPA).
+Desenvolvido por **Christian Amarildo Amorim Morais**, com o Grupo Cajú, para o Workshop Amazônia 2026 (Alter do Chão, 8 a 11/12/2026), a pedido do prof. Marcos Seruffo (LIIS/UFPA).
 
 A pessoa conta uma história falando, gravando (inclusive offline) ou digitando. A IA divide a história em 4, 6 ou 8 cenas com falas. A pessoa revisa cena, legenda e fala junto ao conhecedor, e a mesma história sai em quatro formatos:
 
@@ -79,3 +79,13 @@ Fica em "Configurações de IA", no fim do passo 1.
 - Sem internet nada funciona, porque a IA roda fora.
 - O Pollinations gratuito pode ficar lento ou colocar marca d'água em horário de pico. Com a chave do Gemini isso não acontece.
 - O personagem pode mudar de aparência entre quadros. O campo "Personagens e lugar" e a semente fixa ajudam, mas não garantem.
+
+## Equipe
+
+- Christian Amarildo Amorim Morais: desenvolvimento do protótipo e documentação
+- Marcos Seruffo: tecnologia do protótipo
+- Marcos Lima: histórias reais
+- Raffaella Moreira: saídas de acordo com cada comunidade
+- Lais Sarlo: design e plataforma acessível
+- Charlie Hackforth: diálogo com dados ecológicos
+- Katie Lois: métodos de validação
