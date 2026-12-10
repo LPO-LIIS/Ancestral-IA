@@ -2,6 +2,9 @@
 
 Desenvolvido por **Christian Amarildo Amorim Morais**, com o Grupo Cajú, para o Workshop Amazônia 2026 (Alter do Chão, 8 a 11/12/2026), a pedido do prof. Marcos Seruffo (LIIS/UFPA).
 
+- Site: https://lpo-liis.github.io/Ancestral-IA/
+- Repositório: https://github.com/LPO-LIIS/Ancestral-IA (LIIS/LPO, UFPA)
+
 A pessoa conta uma história falando, gravando (inclusive offline) ou digitando. A IA divide a história em 4, 6 ou 8 cenas com falas. A pessoa revisa cena, legenda e fala junto ao conhecedor, e a mesma história sai em quatro formatos:
 
 1. **Quadrinhos** (PNG para baixar e compartilhar, texto copiável)
@@ -22,7 +25,7 @@ Tudo fica em um arquivo: `index.html`. Não tem servidor, banco de dados nem bui
 
 - No computador: dê dois cliques em `index.html`. Para o microfone funcionar, o ideal é servir por http:
   ```
-  cd tirinhas-workshop
+  cd Ancestral-IA
   python3 -m http.server 8080
   ```
   e abrir `http://localhost:8080` no Chrome.
